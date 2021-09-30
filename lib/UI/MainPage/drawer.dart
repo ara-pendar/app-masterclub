@@ -1,0 +1,188 @@
+import 'package:club_customer/Component/progressbar.dart';
+import 'package:club_customer/Model/main_model.dart';
+import 'package:club_customer/Model/user_model.dart';
+import 'package:club_customer/UI/Gift/gift_landing_page.dart';
+import 'package:club_customer/UI/Lottery/lottery_page.dart';
+import 'package:club_customer/UI/NewCard/new_card_page.dart';
+import 'package:club_customer/UI/User/LoginAndRegister/edit_profile_page.dart';
+import 'package:club_customer/UI/User/LoginAndRegister/login_page.dart';
+import 'package:club_customer/UI/UserRating/user_rating_page.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:provider/provider.dart';
+
+class DrawerWidget extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+
+    var user=Provider.of<MainModel>(context).user;
+    var userInfo=Provider.of<MainModel>(context).userBaseInfo;
+    if(user==null || userInfo==null){
+      return Container();
+    }
+    return SafeArea(
+        child: ListView(
+          children: [
+            GestureDetector(
+              onTap: () async {
+                Progressbar progressbar=new Progressbar(context: context);
+                progressbar.onLoading();
+                var result=await UserModel().getAllStatesAndShopType();
+                progressbar.dismiss();
+                if(result!=null){
+                  return Navigator.push(
+                      context, MaterialPageRoute(builder: (context) => EditProfilePage(stateShopType: result,)));
+                }
+              },
+              child: Column(
+                children: [
+                  Center(
+                    child: Container(
+                      margin: EdgeInsets.only(top: 8),
+                      height: 150,
+                      width: 150,
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.all(Radius.circular(100)),
+                          image: DecorationImage(
+                              image: AssetImage("assets/images/person.jpeg"),
+                              fit: BoxFit.cover
+                          )
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(top:16),
+                    child: Column(
+                      children: [
+                        Text(user.userFirstName+ " "+ user.userFamily,style: TextStyle(fontSize: 18),),
+                        SizedBox(height: 10,),
+                        Text(" رده کاربری: "+userInfo?.rate),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: GestureDetector(
+                onTap: (){
+                  Navigator.push(context, MaterialPageRoute(builder: (context)=>NewCardPage()));
+                },
+                child: ListTile(
+                  leading: Icon(Icons.add,color: Colors.purple,),
+                  title: Text("ثبت کارت جدید",style: TextStyle(fontSize: 18),),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: GestureDetector(
+                onTap: (){
+                  Navigator.push(context, MaterialPageRoute(builder: (context)=>GiftLandingPage()));
+                },
+                child: ListTile(
+                  leading: Icon(Icons.star,color: Colors.purple,),
+                  title: Text("جوایز کاربری",style: TextStyle(fontSize: 18),),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: GestureDetector(
+                onTap: (){
+                  Navigator.push(context, MaterialPageRoute(builder: (context)=>LotteryPage()));
+                },
+                child: ListTile(
+                  leading: Icon(Icons.card_giftcard,color: Colors.purple,),
+                  title: Text("قرعه کشی",style: TextStyle(fontSize: 18),),
+                ),
+              ),
+            ),
+            Divider(thickness: 1,),
+            Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: GestureDetector(
+                onTap: (){
+                  Navigator.push(context, MaterialPageRoute(builder: (context)=>UserRatingPage()));
+                },
+                child: ListTile(
+                  leading: Icon(Icons.group,color: Colors.purple,),
+                  title: Text("رده های کاربری",style: TextStyle(fontSize: 18),),
+                ),
+              ),
+            ),
+/*            Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: ListTile(
+                leading: Icon(Icons.help,color: Colors.purple,),
+                title: Text("راهنما",style: TextStyle(fontSize: 18),),
+              ),
+            ),*/
+            Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: ListTile(
+                leading: Icon(Icons.send,color: Colors.purple,),
+                title: Text("ارتباط با ما",style: TextStyle(fontSize: 18),),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: GestureDetector(
+                onTap: (){
+                  _showAlertForLogout(context);
+                },
+                child: ListTile(
+                  leading: Icon(Icons.exit_to_app,color: Colors.purple,),
+                  title: Text("خروج از حساب",style: TextStyle(fontSize: 18),),
+                ),
+              ),
+            ),
+
+          ],
+        ));
+  }
+
+
+  _showAlertForLogout(BuildContext context) async  {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        // return object of type Dialog
+        return AlertDialog(
+          title: Center(child: Text("آیا می خواهید از حساب کاربری خود خارج شوید؟",style: TextStyle(fontSize: 16),)),
+          content: Row(
+            children: <Widget>[
+              Expanded(
+                flex: 4,
+                child: RaisedButton(
+                  color: Color(0xff115273),
+                  child: new Text("بله",style: TextStyle(fontSize: 12,color: Colors.white)),
+                  onPressed: () async {
+                    Navigator.pop(context);
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+                    await Provider.of<MainModel>(context,listen: false).logout();
+                  },
+                ),
+              ),
+              Expanded(child: SizedBox(width: 1,)),
+              Expanded(
+                flex: 4,
+                child: RaisedButton(
+                  color: Color(0xffEE7969),
+                  child: new Text("خیر",style: TextStyle(fontSize: 12,color: Colors.white)),
+                  onPressed: () async {
+                    Navigator.pop(context);
+                  },
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+}

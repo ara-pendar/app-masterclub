@@ -1,0 +1,83 @@
+class UserDb{
+
+  static String dbTableName="User";
+
+  num userId;
+  String userFirstName;
+  String userFamily;
+  String userNationalCode;
+  String userBranchName;
+  String userCodeMedicalCouncil;
+  String userBranchAddress;
+  int userCityId;
+  String userCityName;
+  int userStateId;
+  String userStateName;
+  String userMobile;
+  String username;
+  String password;
+  String token;
+
+
+  //not in database
+  int shopType;
+
+  UserDb.signUp({
+    this.userId,
+    this.userFirstName,
+    this.userFamily,
+    this.userNationalCode,
+    this.userBranchName,
+    this.userCodeMedicalCouncil,
+    this.userBranchAddress,
+    this.userCityId,
+    this.userCityName,
+    this.userStateId,
+    this.userStateName,
+    this.userMobile,
+    this.username,
+    this.password,
+    this.token,
+    this.shopType
+  });
+
+  UserDb();
+
+  UserDb.mapFromDb(Map<String,dynamic> userData){
+    this.userId=userData["userId"];
+    this.userFirstName=userData["userFirstName"];
+    this.userFamily=userData["userFamily"];
+    this.userNationalCode=userData["userNationalCode"];
+    this.userBranchName=userData["userBranchName"];
+    this.userCodeMedicalCouncil=userData["userCodeMedicalCouncil"];
+    this.userBranchAddress=userData["userBranchAddress"];
+    this.userCityId=userData["userCityId"];
+    this.userCityName=userData["userCityName"];
+    this.userStateId=userData["userStateId"];
+    this.userStateName=userData["userStateName"];
+    this.userMobile=userData["userMobile"];
+    this.username=userData["userName"];
+    this.password=userData["userPassword"];
+    this.token=userData["userToken"];
+  }
+
+  Map<String,dynamic> mapForDb(Map<String,dynamic> userData,String username,String password,String token)
+  =>{
+    "userId":userData["Id"],
+    "userName":username,
+    "userPassword":password,
+    "userToken":token,
+    "userFirstName":userData["Name"],
+    "userFamily":userData["Family"],
+    "userNationalCode":userData["NationalCode"],
+    "userBranchName":userData["BranchName"],
+    "userCodeMedicalCouncil":userData["CodeMedicalCouncil"],
+    "userBranchAddress":userData["BranchAddress"],
+    "userCityId":userData["CityId"],
+    "userCityName":userData["CityName"],
+    "userStateId":userData["StateId"],
+    "userStateName":userData["StateName"],
+    "userMobile":userData["Mobile"],
+  };
+
+}

@@ -1,0 +1,215 @@
+import 'package:club_customer/Classes/all_rate.dart';
+import 'package:club_customer/Classes/city.dart';
+import 'package:club_customer/Classes/history_user_score.dart';
+import 'package:club_customer/Classes/result_status.dart';
+import 'package:club_customer/Classes/state_shoptype.dart';
+import 'package:club_customer/Classes/user_base_info.dart';
+import 'package:club_customer/Database/Classes/user_db.dart';
+import 'package:club_customer/Database/LocalDatabase.dart';
+import 'package:club_customer/ServerConnection/api_address.dart';
+import 'package:club_customer/ServerConnection/dio_connection.dart';
+import 'package:club_customer/UI/HistoryUserScore/history_user_score_page.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:club_customer/Classes/state_shoptype.dart' as StateShop;
+
+class UserModel{
+
+  var db=LocalDatabase.db;
+
+  Future<UserBaseInfo> login({String username,String password}) async {
+
+    DioConnection request=new DioConnection();
+    try{
+      ResponseRequest response=await request.makePostRequest(loginAddress,mapData: {"username":username,"password":password});
+      if(response.statusCode==200){
+        var mapForDb=UserDb().mapForDb(response.jsonData["User"],username,password,response.jsonData["Token"]);
+        await db.deleteData(tableName: UserDb.dbTableName);
+        await db.insertData(tableName: UserDb.dbTableName, item: mapForDb);
+        return UserBaseInfo.fromMap(response.jsonData["userBaseInfo"]);
+      }else if(response.statusCode==400){
+        Fluttertoast.showToast(msg: "نام کاربری یا کلمه عبور صحیح نمی باشد",gravity: ToastGravity.CENTER);
+      }
+
+    }catch(e){
+      debugPrint("error to login "+e.toString());
+    }
+
+    return null;
+
+  }
+
+  Future<List<AllRate>> getAllRating () async {
+
+    DioConnection request=new DioConnection();
+    try{
+      ResponseRequest response=await request.makePostRequest(getAllRatesUrl);
+      if(response.statusCode==200)
+        return AllRate().getAllRate(response.jsonData["Rate"]);
+    }catch(e){
+      debugPrint("error to login "+e.toString());
+    }
+
+
+    return null;
+
+  }
+
+
+  Future<StateShopType> getAllStatesAndShopType() async {
+    DioConnection request=new DioConnection();
+    try{
+      ResponseRequest response=await request.makePostRequest(GetStateAndShopType);
+      if(response.statusCode==200){
+        return StateShop.StateShopType(states:StateShop.States().getAllStates(response.jsonData["States"]),
+            shopType: StateShop.ShopType().getAllShopType(response.jsonData["GetShopTypes"]) );
+      }
+
+    }catch(e){
+      debugPrint("error to login "+e.toString());
+    }
+    Fluttertoast.showToast(msg: "خطا در دریافت اطلاعات",gravity: ToastGravity.CENTER);
+    return null;
+  }
+
+
+  Future<List<City>> getCityBasedOnState({@required int stateId}) async {
+
+    DioConnection request=new DioConnection();
+    try{
+      ResponseRequest response=await request.makePostRequest(GetCity,mapData: {"Id":stateId});
+      if(response.statusCode==200){
+        return City().getAllShopType(response.jsonData["Cities"]);
+      }
+
+    }catch(e){
+      debugPrint("error to login "+e.toString());
+    }
+    Fluttertoast.showToast(msg: "خطا در دریافت اطلاعات",gravity: ToastGravity.CENTER);
+    return null;
+  }
+
+
+  Future<bool> singUpUser(UserDb userDb) async {
+    DioConnection request=new DioConnection();
+
+    Map<String,dynamic> mapData={
+      "Name":userDb.userFirstName,
+      "Family":userDb.userFamily,
+      "NationalCode":userDb.userNationalCode,
+      "BranchName":userDb.userBranchName,
+      "Mobile":userDb.userMobile,
+      "CityId":userDb.userCityId,
+      "ShopType":userDb.shopType,
+    };
+
+    try{
+      ResponseRequest response=await request.makePostRequest(SingUp,mapData:mapData );
+      if(response.statusCode==200){
+        return true;
+      }else if(response.statusCode==400){
+      Fluttertoast.showToast(msg: response.jsonData["Message"],gravity: ToastGravity.CENTER);
+      return false;
+      }
+    }catch(e){
+      debugPrint("error to login "+e.toString());
+    }
+
+    Fluttertoast.showToast(msg: "خطا در ثبت اطلاعات",gravity: ToastGravity.CENTER);
+    return false;
+  }
+
+
+  Future<bool> editUser(UserDb userDb) async {
+    DioConnection request=new DioConnection();
+
+    Map<String,dynamic> mapData={
+      "Name":userDb.userFirstName,
+      "Family":userDb.userFamily,
+      "NationalCode":userDb.userNationalCode,
+      "BranchName":userDb.userBranchName,
+      "Mobile":userDb.userMobile,
+      "CityId":userDb.userCityId,
+      "ShopType":userDb.shopType,
+    };
+
+    try{
+      ResponseRequest response=await request.makePostRequest(EditUser,mapData:mapData,bearTokenActive: true,token: userDb.token );
+      if(response.statusCode==200){
+
+        Map<String,dynamic> mapDataForDb={
+          "userFirstName":userDb.userFirstName,
+          "userFamily":userDb.userFamily,
+          "userNationalCode":userDb.userNationalCode,
+          "userBranchName":userDb.userBranchName,
+          "userMobile":userDb.userMobile,
+          "userCityId":userDb.userCityId,
+        };
+
+        await db.updateData(tableName: UserDb.dbTableName,item: mapDataForDb);
+        return true;
+      }
+    }catch(e){
+      debugPrint("error to login "+e.toString());
+    }
+
+    Fluttertoast.showToast(msg: "خطا در ثبت اطلاعات",gravity: ToastGravity.CENTER);
+    return false;
+  }
+
+  Future<ResultStatus> addNewCard({@required String sellerName,@required String code,@required bool hasBuyDirectly}) async {
+    var userDatabase=await db.getData(tableName: UserDb.dbTableName);
+
+    var user=UserDb.mapFromDb(userDatabase[0]);
+
+    DioConnection request=new DioConnection();
+
+    try{
+      ResponseRequest response=await request.makePostRequest(addNewUrl,
+          mapData: {"Code":code,"sellerName":sellerName,"HasBuyDirectly":hasBuyDirectly},
+          bearTokenActive: true,token: user.token);
+      if(response.statusCode==200){
+        ResultStatus resultStatus=new ResultStatus();
+        Map data=response.jsonData["ResultStatus"];
+        resultStatus.title=data["Title"];
+        resultStatus.isSuccessed=data["IsSuccessed"];
+        resultStatus.message=data["Message"];
+
+        return resultStatus;
+
+      }
+    }catch(e){
+      debugPrint("error to login "+e.toString());
+    }
+
+    Fluttertoast.showToast(msg: "خطا در دریافت اطلاعات",gravity: ToastGravity.CENTER);
+    return null;
+  }
+
+
+  Future<List<HistoryUserScore>> getUserScore({int code}) async {
+
+    var userDatabase=await db.getData(tableName: UserDb.dbTableName);
+
+    var user=UserDb.mapFromDb(userDatabase[0]);
+
+    DioConnection request=new DioConnection();
+
+    try{
+      ResponseRequest response=await request.makePostRequest(userScoreUrl, mapData: {"Code":code},
+          bearTokenActive: true,token: user.token);
+      if(response.statusCode==200){
+        return HistoryUserScore().getListHistory(response.jsonData["userScore"]);
+      }
+    }catch(e){
+      debugPrint("error to login "+e.toString());
+    }
+
+    Fluttertoast.showToast(msg: "خطا در دریافت اطلاعات",gravity: ToastGravity.CENTER);
+    return null;
+  }
+
+
+
+}
+
