@@ -23,9 +23,9 @@ class _NewCardPageState extends State<NewCardPage> {
     return Scaffold(
       appBar:AppBar(
         iconTheme: IconThemeData(
-          color: Colors.white, //change your color here
+         // color: Colors.white, //change your color here
         ),
-        title: Text("ثبت کارت جدید",style: TextStyle(fontFamily: "Yekan",color: Colors.white),),
+        title: Text("ثبت کارت جدید",style: TextStyle(fontFamily: "Yekan"),),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -165,8 +165,8 @@ class _NewCardPageState extends State<NewCardPage> {
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          color: Color(0xff000066),
-                          child: Text("ثبت کارت جدید",style: TextStyle(fontSize: 18,color: Colors.white)),
+                          color: Color(0xFFe8ec7b),
+                          child: Text("ثبت کارت جدید",style: TextStyle(fontSize: 18)),
                           onPressed: () async {
                             if(_keyForm.currentState.validate()){
                                Progressbar progressbar=new Progressbar(context:context );

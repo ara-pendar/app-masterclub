@@ -49,9 +49,9 @@ class _LotteryPageState extends State<LotteryPage> {
       child: Scaffold(
         appBar: AppBar(
           iconTheme: IconThemeData(
-            color: Colors.white, //change your color here
+            //color: Colors.white, //change your color here
           ),
-          title: Text("انتخاب قرعه کشی",style: TextStyle(fontFamily: "Yekan",color: Colors.white),),
+          title: Text("انتخاب قرعه کشی",style: TextStyle(fontFamily: "Yekan"),),
           centerTitle: true,
         ),
         body: onLoading ? Center(child: CircularProgressIndicator()) : errorFromServer ? Center(child: Text("خطا در دریافت اطلاعات"),) :  CustomScrollView(

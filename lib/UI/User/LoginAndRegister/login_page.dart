@@ -137,8 +137,8 @@ class _LoginPageState extends State<LoginPage> {
                                         shape: RoundedRectangleBorder(
                                           borderRadius: BorderRadius.circular(10),
                                         ),
-                                        color: Color(0xff000066),
-                                        child: Text("ورود",style: TextStyle(fontSize: 18,color: Colors.white)),
+                                        color: Color(0xFFe8ec7b),
+                                        child: Text("ورود",style: TextStyle(fontSize: 18)),
                                         onPressed: () async {
                                           if(_keyForm.currentState.validate()){
                                             Progressbar progressbar=new Progressbar(context:context );

@@ -365,8 +365,8 @@ class _RegisterPageState extends State<RegisterPage> {
                                         shape: RoundedRectangleBorder(
                                           borderRadius: BorderRadius.circular(10),
                                         ),
-                                        color: Color(0xff000066),
-                                        child: Text("ثبت نام",style: TextStyle(fontSize: 18,color: Colors.white)),
+                                        color: Color(0xFFe8ec7b),
+                                        child: Text("ثبت نام",style: TextStyle(fontSize: 18)),
                                         onPressed: () async {
                                           if(_keyForm.currentState.validate()){
                                             setState(() {

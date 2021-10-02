@@ -48,9 +48,9 @@ class _RequestedUserGiftPageState extends State<RequestedUserGiftPage> {
     return Scaffold(
       appBar:AppBar(
         iconTheme: IconThemeData(
-          color: Colors.white, //change your color here
+          /*color: Colors.white,*/ //change your color here
         ),
-        title: Text("جوایز درخواستی",style: TextStyle(fontFamily: "Yekan",color: Colors.white),),
+        title: Text("جوایز درخواستی",style: TextStyle(fontFamily: "Yekan"),),
         centerTitle: true,
       ),
       body:

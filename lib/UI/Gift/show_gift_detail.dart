@@ -43,9 +43,9 @@ class _ShowGiftDetailState extends State<ShowGiftDetail> {
     return Scaffold(
       appBar:AppBar(
         iconTheme: IconThemeData(
-          color: Colors.white, //change your color here
+          /*color: Colors.white,*/ //change your color here
         ),
-        title: Text("انتخاب جایزه",style: TextStyle(fontFamily: "Yekan",color: Colors.white),),
+        title: Text("انتخاب جایزه",style: TextStyle(fontFamily: "Yekan"),),
         centerTitle: true,
       ),
       body: SingleChildScrollView(

@@ -30,7 +30,7 @@ dependencies:
   flutter_svg: ^0.19.1
   cached_network_image: ^2.3.3
   persian: ^0.1.4
-  fluttertoast: ^7.1.1
+  fluttertoast: 7.1.1
   connectivity: 0.4.8+6
   material_design_icons_flutter: ^4.0.5755
   digit_to_persian_word: ^1.0.5

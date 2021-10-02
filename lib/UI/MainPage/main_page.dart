@@ -150,7 +150,8 @@ class _MainPageState extends State<MainPage>{
                                                     child: Row(
                                                       mainAxisAlignment: MainAxisAlignment.center,
                                                       children: [
-                                                        Expanded(child: Text(userBaseInfo.score.toString(),style: TextStyle(fontSize: 14,),textAlign: TextAlign.center,)),
+                                                        Expanded(child: Text(userBaseInfo.score.toString(),
+                                                          style: TextStyle(fontSize: 14,),textAlign: TextAlign.center,)),
                                                       ],
                                                     ),
                                                   ),
@@ -165,10 +166,10 @@ class _MainPageState extends State<MainPage>{
                                         width: 90,
                                         child:Container(
                                           decoration: BoxDecoration(
-                                            color: Color(0xff293a96),
+                                            color: Color(0xFFe8ec7b),
                                             borderRadius: BorderRadius.all(Radius.circular(15)),
                                           ),
-                                          child: Icon(Icons.pie_chart,color: Colors.white,),
+                                          child: Icon(Icons.pie_chart,),
                                         ),
                                       ),
                                     ],
@@ -236,10 +237,10 @@ class _MainPageState extends State<MainPage>{
                                         width: 90,
                                         child:Container(
                                           decoration: BoxDecoration(
-                                            color: Color(0xff293a96),
+                                            color: Color(0xFFe8ec7b),
                                             borderRadius: BorderRadius.all(Radius.circular(15)),
                                           ),
-                                          child: Icon(Icons.bar_chart,color: Colors.white,),
+                                          child: Icon(Icons.bar_chart,),
                                         ),
                                       ),
                                     ],
@@ -307,10 +308,10 @@ class _MainPageState extends State<MainPage>{
                                         width: 90,
                                         child:Container(
                                           decoration: BoxDecoration(
-                                            color: Color(0xff293a96),
+                                            color: Color(0xFFe8ec7b),
                                             borderRadius: BorderRadius.all(Radius.circular(15)),
                                           ),
-                                          child: Icon(Icons.credit_card,color: Colors.white,),
+                                          child: Icon(Icons.credit_card,),
                                         ),
                                       ),
                                     ],
@@ -338,15 +339,15 @@ class _MainPageState extends State<MainPage>{
                         child: Container(
                           height: 100,
                           decoration: BoxDecoration(
-                            color: Color(0xff293a96),
+                            color: Color(0xFFe8ec7b),
                             borderRadius: BorderRadius.all(Radius.circular(15)),
                           ),
                           child:Container(
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Icon(Icons.star,color: Colors.white,size: 28,),
-                                Text("جوایز",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold,color: Colors.white),)
+                                Icon(Icons.star,size: 28,),
+                                Text("جوایز",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold,),)
                               ],
                             ),
                           ),
@@ -361,7 +362,7 @@ class _MainPageState extends State<MainPage>{
                         child: Container(
                           height: 100,
                           decoration: BoxDecoration(
-                            color: Colors.pink.shade400,
+                            color: Color(0xff5F5E5E),
                             borderRadius: BorderRadius.all(Radius.circular(15)),
                           ),
                           child:Container(
@@ -390,7 +391,7 @@ class _MainPageState extends State<MainPage>{
                         child: Container(
                           height: 100,
                           decoration: BoxDecoration(
-                            color: Colors.pink.shade400,
+                            color: Color(0xff5F5E5E),
                             borderRadius: BorderRadius.all(Radius.circular(15)),
                           ),
                           child:Container(
@@ -413,15 +414,15 @@ class _MainPageState extends State<MainPage>{
                         child: Container(
                           height: 100,
                           decoration: BoxDecoration(
-                            color: Color(0xff293a96),
+                            color: Color(0xFFe8ec7b),
                             borderRadius: BorderRadius.all(Radius.circular(15)),
                           ),
                           child:Container(
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Icon(Icons.add,color: Colors.white,size: 28,),
-                                Text("ثبت کارت جدید",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold,color: Colors.white),)
+                                Icon(Icons.add,size: 28,),
+                                Text("ثبت کارت جدید",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold),)
                               ],
                             ),
                           ),

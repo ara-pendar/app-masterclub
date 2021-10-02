@@ -43,10 +43,10 @@ class _AllGiftsPageState extends State<AllGiftsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar:AppBar(
-        iconTheme: IconThemeData(
+        /*iconTheme: IconThemeData(
           color: Colors.white, //change your color here
-        ),
-        title: Text("کل جایزه",style: TextStyle(fontFamily: "Yekan",color: Colors.white),),
+        ),*/
+        title: Text("کل جایزه",style: TextStyle(fontFamily: "Yekan"),),
         centerTitle: true,
       ),
       body:

@@ -44,9 +44,9 @@ class _UserRatingPageState extends State<UserRatingPage> {
     return Scaffold(
       appBar:AppBar(
         iconTheme: IconThemeData(
-          color: Colors.white, //change your color here
+          //color: Colors.white, //change your color here
         ),
-        title: Text("رده های کاربری",style: TextStyle(fontFamily: "Yekan",color: Colors.white),),
+        title: Text("رده های کاربری",style: TextStyle(fontFamily: "Yekan"),),
         centerTitle: true,
       ),
       body:

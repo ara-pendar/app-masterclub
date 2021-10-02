@@ -22,6 +22,8 @@ class DrawerWidget extends StatelessWidget {
     if(user==null || userInfo==null){
       return Container();
     }
+
+    if(userInfo?.rate==null) userInfo?.rate="-";
     return SafeArea(
         child: ListView(
           children: [
@@ -72,7 +74,7 @@ class DrawerWidget extends StatelessWidget {
                   Navigator.push(context, MaterialPageRoute(builder: (context)=>NewCardPage()));
                 },
                 child: ListTile(
-                  leading: Icon(Icons.add,color: Colors.purple,),
+                  leading: Icon(Icons.add,color: Color(0xff5F5E5E),),
                   title: Text("ثبت کارت جدید",style: TextStyle(fontSize: 18),),
                 ),
               ),
@@ -84,7 +86,7 @@ class DrawerWidget extends StatelessWidget {
                   Navigator.push(context, MaterialPageRoute(builder: (context)=>GiftLandingPage()));
                 },
                 child: ListTile(
-                  leading: Icon(Icons.star,color: Colors.purple,),
+                  leading: Icon(Icons.star,color: Color(0xff5F5E5E),),
                   title: Text("جوایز کاربری",style: TextStyle(fontSize: 18),),
                 ),
               ),
@@ -96,7 +98,7 @@ class DrawerWidget extends StatelessWidget {
                   Navigator.push(context, MaterialPageRoute(builder: (context)=>LotteryPage()));
                 },
                 child: ListTile(
-                  leading: Icon(Icons.card_giftcard,color: Colors.purple,),
+                  leading: Icon(Icons.card_giftcard,color: Color(0xff5F5E5E),),
                   title: Text("قرعه کشی",style: TextStyle(fontSize: 18),),
                 ),
               ),
@@ -109,7 +111,7 @@ class DrawerWidget extends StatelessWidget {
                   Navigator.push(context, MaterialPageRoute(builder: (context)=>UserRatingPage()));
                 },
                 child: ListTile(
-                  leading: Icon(Icons.group,color: Colors.purple,),
+                  leading: Icon(Icons.group,color: Color(0xff5F5E5E),),
                   title: Text("رده های کاربری",style: TextStyle(fontSize: 18),),
                 ),
               ),
@@ -124,7 +126,7 @@ class DrawerWidget extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 16),
               child: ListTile(
-                leading: Icon(Icons.send,color: Colors.purple,),
+                leading: Icon(Icons.send,color: Color(0xff5F5E5E),),
                 title: Text("ارتباط با ما",style: TextStyle(fontSize: 18),),
               ),
             ),
@@ -135,7 +137,7 @@ class DrawerWidget extends StatelessWidget {
                   _showAlertForLogout(context);
                 },
                 child: ListTile(
-                  leading: Icon(Icons.exit_to_app,color: Colors.purple,),
+                  leading: Icon(Icons.exit_to_app,color: Color(0xff5F5E5E),),
                   title: Text("خروج از حساب",style: TextStyle(fontSize: 18),),
                 ),
               ),

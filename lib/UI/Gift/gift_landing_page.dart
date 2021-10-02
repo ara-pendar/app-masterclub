@@ -10,9 +10,9 @@ class GiftLandingPage extends StatelessWidget {
     return Scaffold(
        appBar:AppBar(
          iconTheme: IconThemeData(
-           color: Colors.white, //change your color here
+           /*color: Colors.white,*/ //change your color here
          ),
-         title: Text("جوایز",style: TextStyle(fontFamily: "Yekan",color: Colors.white),),
+         title: Text("جوایز",style: TextStyle(fontFamily: "Yekan"),),
          centerTitle: true,
        ),
        body: Column(

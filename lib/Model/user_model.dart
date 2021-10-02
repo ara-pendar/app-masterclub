@@ -28,7 +28,7 @@ class UserModel{
         await db.insertData(tableName: UserDb.dbTableName, item: mapForDb);
         return UserBaseInfo.fromMap(response.jsonData["userBaseInfo"]);
       }else if(response.statusCode==400){
-        Fluttertoast.showToast(msg: "نام کاربری یا کلمه عبور صحیح نمی باشد",gravity: ToastGravity.CENTER);
+        Fluttertoast.showToast(msg: "نام کاربری یا کلمه عبور صحیح نمی باشد", gravity: ToastGravity.CENTER);
       }
 
     }catch(e){
