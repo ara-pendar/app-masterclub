@@ -13,7 +13,7 @@ import 'package:provider/provider.dart';
 
 
 class EditProfilePage extends StatefulWidget {
-  final StateShopType stateShopType;
+  final StateShopBankType stateShopType;
 
   const EditProfilePage({Key key,@required this.stateShopType}) : super(key: key);
   @override
@@ -403,7 +403,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                               userBranchName: branchName,
                                               userMobile: mobile,
                                               userCityId: _currentCity,
-                                              shopType: _currentShopType,
+                                              storeTypeId: _currentShopType,
                                               token: userDb.token
                                             );
 

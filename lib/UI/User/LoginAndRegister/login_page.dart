@@ -2,6 +2,7 @@ import 'package:club_customer/Component/progressbar.dart';
 import 'package:club_customer/Model/main_model.dart';
 import 'package:club_customer/Model/user_model.dart';
 import 'package:club_customer/UI/MainLayout/main_layout.dart';
+import 'package:club_customer/UI/User/LoginAndRegister/check_phone.dart';
 import 'package:club_customer/UI/User/LoginAndRegister/register_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -177,15 +178,8 @@ class _LoginPageState extends State<LoginPage> {
                                   width: 140,
                                   child: RaisedButton(
                                     color: Colors.white.withOpacity(0.9),
-                                    onPressed: () async {
-                                      Progressbar progressbar=new Progressbar(context: context);
-                                      progressbar.onLoading();
-                                      var result=await UserModel().getAllStatesAndShopType();
-                                      progressbar.dismiss();
-                                      if(result!=null){
-                                        return Navigator.push(
-                                            context, MaterialPageRoute(builder: (context) => RegisterPage(stateShopType: result,)));
-                                      }
+                                    onPressed: () {
+                                     Navigator.push(context, MaterialPageRoute(builder: (context)=>CheckPhonePage()));
                                     },
                                     child: Text("ثبت نام"),
                                     shape: RoundedRectangleBorder(

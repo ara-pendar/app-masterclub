@@ -11,7 +11,7 @@ import 'package:club_customer/ServerConnection/dio_connection.dart';
 import 'package:club_customer/UI/HistoryUserScore/history_user_score_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:club_customer/Classes/state_shoptype.dart' as StateShop;
+import 'package:club_customer/Classes/state_shoptype.dart' as StateShopBank;
 
 class UserModel{
 
@@ -56,13 +56,14 @@ class UserModel{
   }
 
 
-  Future<StateShopType> getAllStatesAndShopType() async {
+  Future<StateShopBankType> getAllStatesAndShopType() async {
     DioConnection request=new DioConnection();
     try{
       ResponseRequest response=await request.makePostRequest(GetStateAndShopType);
       if(response.statusCode==200){
-        return StateShop.StateShopType(states:StateShop.States().getAllStates(response.jsonData["States"]),
-            shopType: StateShop.ShopType().getAllShopType(response.jsonData["GetShopTypes"]) );
+        return StateShopBank.StateShopBankType(states:StateShopBank.States().getAllStates(response.jsonData["States"]),
+            shopType: StateShopBank.ShopType().getAllShopType(response.jsonData["GetShopTypes"]),
+            bankType: StateShopBank.BankType().getList(response.jsonData["BankTypes"])  );
       }
 
     }catch(e){
@@ -96,11 +97,18 @@ class UserModel{
     Map<String,dynamic> mapData={
       "Name":userDb.userFirstName,
       "Family":userDb.userFamily,
+      "Mobile":userDb.userMobile,
       "NationalCode":userDb.userNationalCode,
       "BranchName":userDb.userBranchName,
       "Mobile":userDb.userMobile,
       "CityId":userDb.userCityId,
-      "ShopType":userDb.shopType,
+      "storeTypeId":userDb.storeTypeId,
+      "MobileTempCode":userDb.code,
+      "AccountNumber":userDb.accountNumber,
+      "CardNumber":userDb.cardNumber,
+      "BranchAddress":userDb.branchAddress,
+      "BankTypeId":userDb.bankTypeId,
+      "PostalCode":userDb.postalCode,
     };
 
     try{
@@ -130,7 +138,7 @@ class UserModel{
       "BranchName":userDb.userBranchName,
       "Mobile":userDb.userMobile,
       "CityId":userDb.userCityId,
-      "ShopType":userDb.shopType,
+      "ShopType":userDb.storeTypeId,
     };
 
     try{
@@ -207,6 +215,50 @@ class UserModel{
 
     Fluttertoast.showToast(msg: "خطا در دریافت اطلاعات",gravity: ToastGravity.CENTER);
     return null;
+  }
+
+  Future<bool> validateMobile({String mobile}) async {
+
+    DioConnection request=new DioConnection();
+
+    try{
+      ResponseRequest response=await request.makePostRequest(validateMobileUrl, mapData: {"Mobile":mobile});
+      if(response.statusCode==200){
+        return true;
+      }else if(response.statusCode==400){
+        Fluttertoast.showToast(msg: response.jsonData["Message"],gravity: ToastGravity.CENTER);
+        return false;
+      }
+    }catch(e){
+      debugPrint("error to login "+e.toString());
+    }
+
+    Fluttertoast.showToast(msg: "خطا در دریافت اطلاعات",gravity: ToastGravity.CENTER);
+    return false;
+
+  }
+
+  Future<StateShopBankType> validateCode({String mobile,String code}) async {
+
+    DioConnection request=new DioConnection();
+
+    try{
+      ResponseRequest response=await request.makePostRequest(validateCodeUrl, mapData: {"Mobile":mobile,"Code":code});
+      if(response.statusCode==200){
+        return StateShopBank.StateShopBankType(states:StateShopBank.States().getAllStates(response.jsonData["States"]),
+            shopType: StateShopBank.ShopType().getAllShopType(response.jsonData["GetShopTypes"]),
+            bankType: StateShopBank.BankType().getList(response.jsonData["BankTypes"]) );
+      }else if(response.statusCode==400){
+        Fluttertoast.showToast(msg: response.jsonData["Message"],gravity: ToastGravity.CENTER);
+        return null;
+      }
+    }catch(e){
+      debugPrint("error to login "+e.toString());
+    }
+
+    Fluttertoast.showToast(msg: "خطا در دریافت اطلاعات",gravity: ToastGravity.CENTER);
+    return null;
+
   }
 
 

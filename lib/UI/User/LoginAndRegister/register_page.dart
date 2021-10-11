@@ -9,9 +9,10 @@ import 'package:fluttertoast/fluttertoast.dart';
 
 
 class RegisterPage extends StatefulWidget {
-  final StateShopType stateShopType;
-
-  const RegisterPage({Key key,@required this.stateShopType}) : super(key: key);
+  final StateShopBankType stateShopType;
+  final String code;
+  final String mobile;
+  const RegisterPage({Key key,@required this.stateShopType,@required this.code,@required this.mobile}) : super(key: key);
   @override
   _RegisterPageState createState() => _RegisterPageState();
 }
@@ -24,7 +25,12 @@ class _RegisterPageState extends State<RegisterPage> {
   String lastName;
   String nationalCode;
   String branchName;
+  String branchAddress;
   String mobile;
+  String phone;
+  String postalCode;
+  String bankAccountNumber;
+  String cardBank;
 
   List<DropdownMenuItem<int>> stateList=[];
   int _currentState;
@@ -35,6 +41,9 @@ class _RegisterPageState extends State<RegisterPage> {
   List<DropdownMenuItem<int>> shopTypeList=[];
   int _currentShopType;
 
+  List<DropdownMenuItem<int>> bankTypeList=[];
+  int _currentBankType;
+
   fillStateAndShopType() async {
     widget.stateShopType.states.forEach((state) {
       stateList.add(
@@ -44,7 +53,13 @@ class _RegisterPageState extends State<RegisterPage> {
 
     widget.stateShopType.shopType.forEach((shopType) {
       shopTypeList.add(
-          DropdownMenuItem(value: shopType.value,child:Text(shopType.text),)
+          DropdownMenuItem(value: shopType.id,child:Text(shopType.title),)
+      );
+    });
+
+    widget.stateShopType.bankType.forEach((shopType) {
+      bankTypeList.add(
+          DropdownMenuItem(value: shopType.id,child:Text(shopType.title),)
       );
     });
 
@@ -75,7 +90,7 @@ class _RegisterPageState extends State<RegisterPage> {
           key:_keyForm ,
           child: Stack(
             children: [
-              Container(height: !doesValidationError ? 1000 :1200,),
+              Container(height: !doesValidationError ? 1400 :1600,),
               Container(
                 height: 330,
                 decoration: BoxDecoration(
@@ -204,17 +219,13 @@ class _RegisterPageState extends State<RegisterPage> {
                               child: Theme(
                                 data:Theme.of(context).copyWith(accentColor: Colors.white),
                                 child: TextFormField(
-                                  keyboardType: TextInputType.number,
                                   validator: (value){
                                     if(value.isEmpty)
-                                      return "لطفا شماره همراه خود را وارد نمایید";
-                                    else if(value.substring(0,2) !="09"  || value.length!=11)
-                                      return "شماره همراه اشتباه هست";
-
+                                      return "آدرس فروشگاه را وارد نمایید";
                                     return null;
                                   },
                                   onChanged: (value){
-                                    mobile=value;
+                                    branchAddress=value;
                                   },
                                   decoration: new InputDecoration(
                                       border: new OutlineInputBorder(
@@ -224,7 +235,125 @@ class _RegisterPageState extends State<RegisterPage> {
                                         borderSide:  BorderSide(color: Colors.white),
                                       ),
                                       filled: true,
-                                      labelText: "شماره همراه" ,
+                                      labelText: "ادرس فروشگاه" ,
+                                      labelStyle: new TextStyle(color: Colors.grey),
+                                      fillColor: Colors.transparent),
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 16,right: 8,left: 8),
+                              child: Theme(
+                                data:Theme.of(context).copyWith(accentColor: Colors.white),
+                                child: TextFormField(
+                                  validator: (value){
+                                    if(value.isEmpty)
+                                      return "نام فروشگاه را وارد نمایید";
+                                    return null;
+                                  },
+                                  onChanged: (value){
+                                    branchName=value;
+                                  },
+                                  decoration: new InputDecoration(
+                                      border: new OutlineInputBorder(
+                                        borderRadius: const BorderRadius.all(
+                                          const Radius.circular(10.0),
+                                        ),
+                                        borderSide:  BorderSide(color: Colors.white),
+                                      ),
+                                      filled: true,
+                                      labelText: "نام فروشگاه" ,
+                                      labelStyle: new TextStyle(color: Colors.grey),
+                                      fillColor: Colors.transparent),
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 16,right: 8,left: 8),
+                              child:  DropdownButtonHideUnderline(
+                                child: ButtonTheme(
+                                  child: DropdownButtonFormField<int>(
+                                    validator: (value){
+                                      if(value==null)
+                                        return "این فیلد الزامی می باشد";
+                                      return null;
+                                    },
+                                    hint: Text("نوع فروشگاه"),
+                                    decoration: InputDecoration(
+                                      border: new OutlineInputBorder(
+                                        borderRadius: const BorderRadius.all(
+                                          const Radius.circular(10.0),
+                                        ),
+                                      ),
+
+                                    ),
+                                    value: _currentShopType,
+                                    items: shopTypeList,
+                                    onChanged: (int value) {
+                                      setState(() {
+                                        _currentShopType=value;
+                                      });
+                                    },
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 16,right: 8,left: 8),
+                              child: Theme(
+                                data:Theme.of(context).copyWith(accentColor: Colors.white),
+                                child: TextFormField(
+                                  keyboardType: TextInputType.number,
+                                  validator: (value){
+                                    if(value.isEmpty)
+                                      return "لطفا تلفن خود را وارد نمایید";
+
+                                    return null;
+                                  },
+                                  onChanged: (value){
+                                    phone=value;
+                                  },
+                                  decoration: new InputDecoration(
+                                      border: new OutlineInputBorder(
+                                        borderRadius: const BorderRadius.all(
+                                          const Radius.circular(10.0),
+                                        ),
+                                        borderSide:  BorderSide(color: Colors.white),
+                                      ),
+                                      filled: true,
+                                      labelText: "تلفن ثابت" ,
+                                      labelStyle: new TextStyle(color: Colors.grey),
+                                      fillColor: Colors.transparent),
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 16,right: 8,left: 8),
+                              child: Theme(
+                                data:Theme.of(context).copyWith(accentColor: Colors.white),
+                                child: TextFormField(
+                                  keyboardType: TextInputType.number,
+                                  validator: (value){
+                                    if(value.isEmpty)
+                                      return "لطفا کدپستی خود را وارد نمایید";
+
+                                    if(value.length!=10)
+                                      return "کدپستی 10 رقمی هست";
+
+                                    return null;
+                                  },
+                                  onChanged: (value){
+                                    postalCode=value;
+                                  },
+                                  decoration: new InputDecoration(
+                                      border: new OutlineInputBorder(
+                                        borderRadius: const BorderRadius.all(
+                                          const Radius.circular(10.0),
+                                        ),
+                                        borderSide:  BorderSide(color: Colors.white),
+                                      ),
+                                      filled: true,
+                                      labelText: "کدپستی" ,
                                       labelStyle: new TextStyle(color: Colors.grey),
                                       fillColor: Colors.transparent),
                                 ),
@@ -299,16 +428,47 @@ class _RegisterPageState extends State<RegisterPage> {
                             ),
                             Padding(
                               padding: const EdgeInsets.only(top: 16,right: 8,left: 8),
+                              child:  DropdownButtonHideUnderline(
+                                child: ButtonTheme(
+                                  child: DropdownButtonFormField<int>(
+                                    validator: (value){
+                                      if(value==null)
+                                        return "این فیلد الزامی می باشد";
+                                      return null;
+                                    },
+                                    hint: Text("بانک خود را انتخاب نمایید"),
+                                    decoration: InputDecoration(
+                                      border: new OutlineInputBorder(
+                                        borderRadius: const BorderRadius.all(
+                                          const Radius.circular(10.0),
+                                        ),
+                                      ),
+
+                                    ),
+                                    value: _currentBankType,
+                                    items: bankTypeList,
+                                    onChanged: (int value) {
+                                      setState(() {
+                                        _currentBankType=value;
+                                      });
+                                    },
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 16,right: 8,left: 8),
                               child: Theme(
                                 data:Theme.of(context).copyWith(accentColor: Colors.white),
                                 child: TextFormField(
+                                  keyboardType: TextInputType.number,
                                   validator: (value){
                                     if(value.isEmpty)
-                                      return "نام فروشگاه را وارد نمایید";
+                                      return "لطفا شماره حساب خود را وارد نمایید";
                                     return null;
                                   },
                                   onChanged: (value){
-                                    branchName=value;
+                                    bankAccountNumber=value;
                                   },
                                   decoration: new InputDecoration(
                                       border: new OutlineInputBorder(
@@ -318,7 +478,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                         borderSide:  BorderSide(color: Colors.white),
                                       ),
                                       filled: true,
-                                      labelText: "نام فروشگاه" ,
+                                      labelText: "شماره حساب" ,
                                       labelStyle: new TextStyle(color: Colors.grey),
                                       fillColor: Colors.transparent),
                                 ),
@@ -326,31 +486,24 @@ class _RegisterPageState extends State<RegisterPage> {
                             ),
                             Padding(
                               padding: const EdgeInsets.only(top: 16,right: 8,left: 8),
-                              child:  DropdownButtonHideUnderline(
-                                child: ButtonTheme(
-                                  child: DropdownButtonFormField<int>(
-                                    validator: (value){
-                                      if(value==null)
-                                        return "این فیلد الزامی می باشد";
-                                      return null;
-                                    },
-                                    hint: Text("دسته بندی فروشگاه"),
-                                    decoration: InputDecoration(
+                              child: Theme(
+                                data:Theme.of(context).copyWith(accentColor: Colors.white),
+                                child: TextFormField(
+                                  keyboardType: TextInputType.number,
+                                  onChanged: (value){
+                                    cardBank=value;
+                                  },
+                                  decoration: new InputDecoration(
                                       border: new OutlineInputBorder(
                                         borderRadius: const BorderRadius.all(
                                           const Radius.circular(10.0),
                                         ),
+                                        borderSide:  BorderSide(color: Colors.white),
                                       ),
-
-                                    ),
-                                    value: _currentShopType,
-                                    items: shopTypeList,
-                                    onChanged: (int value) {
-                                      setState(() {
-                                        _currentShopType=value;
-                                      });
-                                    },
-                                  ),
+                                      filled: true,
+                                      labelText: "شماره کارت" ,
+                                      labelStyle: new TextStyle(color: Colors.grey),
+                                      fillColor: Colors.transparent),
                                 ),
                               ),
                             ),
@@ -378,9 +531,15 @@ class _RegisterPageState extends State<RegisterPage> {
                                               userFamily: lastName,
                                               userNationalCode: nationalCode,
                                               userBranchName: branchName,
-                                              userMobile: mobile,
+                                              userMobile: widget.mobile,
                                               userCityId: _currentCity,
-                                              shopType: _currentShopType
+                                              storeTypeId: _currentShopType,
+                                              bankTypeId:_currentBankType,
+                                              branchAddress: branchAddress,
+                                              cardNumber: cardBank,
+                                              accountNumber: bankAccountNumber,
+                                              postalCode: postalCode,
+                                              code: widget.code
                                             );
 
                                             Progressbar progressbar=new Progressbar(context: context);
@@ -389,7 +548,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                             progressbar.dismiss();
                                             if(result){
                                               Fluttertoast.showToast(msg: "اطلاعات با موفقیت ثبت شد",gravity: ToastGravity.CENTER);
-                                               Navigator.pop(context);
+                                              Navigator.of(context).popUntil((route) => route.isFirst);
                                             }
 
                                           }else{

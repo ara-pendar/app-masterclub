@@ -17,10 +17,16 @@ class UserDb{
   String username;
   String password;
   String token;
+  String branchAddress;
+  String cardNumber;
+  String accountNumber;
+  String postalCode;
+  int bankTypeId;
+  String code;
 
 
   //not in database
-  int shopType;
+  int storeTypeId;
 
   UserDb.signUp({
     this.userId,
@@ -38,7 +44,13 @@ class UserDb{
     this.username,
     this.password,
     this.token,
-    this.shopType
+    this.storeTypeId,
+    this.branchAddress,
+    this.cardNumber,
+    this.accountNumber,
+    this.postalCode,
+    this.bankTypeId,
+    this.code,
   });
 
   UserDb();

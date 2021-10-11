@@ -1,4 +1,5 @@
-const String baseApiServerAddress="http://bornaclub.bornakombucha.ir/api/";
+/*const String baseApiServerAddress="http://bornaclub.bornakombucha.ir/api/";*/
+const String baseApiServerAddress="http://10.0.2.2:1899/api/";
 const loginAddress="user/Authenticate";
 const GetStateAndShopType="user/GetStateAndShopType";
 const GetCity="user/GetCitiesList";
@@ -14,3 +15,5 @@ const lotteryDetailUrl="Lottery/Info";
 const participateInLotteryDetailUrl="Lottery/Participate";
 const userScoreUrl="user/GetUserScoreLog";
 const getAllRatesUrl="user/GetAllRates";
+const validateMobileUrl="user/ValidateMobile";
+const validateCodeUrl="user/ValidateCodeModal";
