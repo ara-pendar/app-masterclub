@@ -12,16 +12,16 @@ class LocalDatabase {
 
   static final LocalDatabase db = LocalDatabase._();
 
-  Database _db;
-  String _path;
+  Database? _db;
+  late String _path;
   bool _isOpen = false;
 
   bool get isOpen => _isOpen;
 
   Future<Database> get database async {
-    if (_db != null) return _db;
+    if (_db != null) return _db!;
     _db = await open();
-    return _db;
+    return _db!;
   }
 
   _onConfigure(Database db) async {
@@ -49,7 +49,7 @@ class LocalDatabase {
   dropAllTables(Database db) async {
     var tables=await db.rawQuery("SELECT * FROM sqlite_master ORDER BY type='table'");
     for(var table in tables){
-      await db.rawQuery("Drop table "+ table["name"]);
+      await db.rawQuery("Drop table "+ table["name"].toString());
     }
   }
 
@@ -60,12 +60,12 @@ class LocalDatabase {
   /// Open database.
   ///
   /// [dbName] is name of database (optional).
-  Future open({String dbName: baseDatabaseName}) async {
+  Future<Database> open({String dbName: baseDatabaseName}) async {
     var databasesPath = await getDatabasesPath();
     _path = join(databasesPath, dbName);
     return await openDatabase(
       _path,
-      version: 2,
+      version: 3,
       onConfigure: _onConfigure,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
@@ -75,7 +75,7 @@ class LocalDatabase {
 
   /// Close database.
   Future close() async {
-    _db.close();
+    _db?.close();
     _isOpen = false;
   }
 
@@ -87,11 +87,9 @@ class LocalDatabase {
   ///
   /// Return the id of last row.
   Future<int> insertData({
-    @required String tableName,
-    @required Map<String, dynamic> item,
+    required String tableName,
+    required Map<String, dynamic> item,
   }) async {
-    assert(tableName != null);
-    assert(item != null);
     final db = await database;
     var result = await db.insert(
       tableName,
@@ -109,11 +107,9 @@ class LocalDatabase {
   ///
   /// Return void.
   Future<void> insertAll({
-    @required String tableName,
-    @required List<Map> items,
+    required String tableName,
+    required List<Map<String, dynamic>> items,
   }) async {
-    assert(tableName != null);
-    assert(items != null);
     await Future.wait(
       items.map(
             (item) async {
@@ -142,13 +138,12 @@ class LocalDatabase {
   ///
   /// Return List<Map> of items.
   Future<List<Map>> getData({
-    @required String tableName,
-    String whereCondition,
-    String orderBy,
-    int limit,
-    List whereArgs,
+    required String tableName,
+    String? whereCondition,
+    String? orderBy,
+    int? limit,
+    List? whereArgs,
   }) async {
-    assert(tableName != null);
     final db = await database;
     var result = await db.query(
       tableName,
@@ -170,14 +165,9 @@ class LocalDatabase {
   /// Passing null will update all rows.
   ///
   /// Return the id of last row.
-  Future<int> updateData({
-    @required String tableName,
-    String whereCondition,
-    List whereArgs,
-    Map<String, dynamic> item,
-  }) async {
-    assert(tableName != null);
-    assert(item != null);
+  Future<int> updateData(String tableName,Map<String, Object?> item,{
+    String? whereCondition,
+    List? whereArgs}) async {
     final db = await database;
     var result = await db.update(
       tableName,
@@ -200,10 +190,9 @@ class LocalDatabase {
   /// otherwise. To remove all rows and get a count pass "1" as the
   /// whereClause.
   Future<int> deleteData({
-    @required String tableName,
-    String whereCondition,
+    required String tableName,
+    String? whereCondition,
   }) async {
-    assert(tableName != null);
     final db = await database;
     var result = await db.delete(
       tableName,
@@ -217,162 +206,4 @@ class LocalDatabase {
     return await db.rawQuery(query);
   }
 
-  /// Get Expenses from the database .
-  ///
-  /// [where] is the optional WHERE clause to select expenses. Exclude Where sting.
-  ///
-  /// Returns List<Map> of expenses.
-  Future<List<Map>> getExpenses({String where}) async {
-    final db = await database;
-    return await db.rawQuery('''
-         SELECT * 
-         FROM Expense
-         JOIN SubCategory 
-         ON Expense.subCategoryId=SubCategory.subCategoryId 
-         JOIN ExpenseCategory 
-         ON SubCategory.expenseCategoryId=ExpenseCategory.expenseCategoryId 
-         JOIN AccountCategory 
-         ON Expense.accountCategoryId=AccountCategory.accountCategoryId 
-         JOIN Currency 
-         ON AccountCategory.currencyId=Currency.currencyId
-         JOIN Image 
-         ON ExpenseCategory.imageId=Image.imageId 
-         LEFT JOIN Contact 
-         ON Expense.contactId=Contact.contactId 
-         ${where ?? ''}
-          ''');
-  }
-
-  /// Get user from the database .
-  ///
-  /// [userId] is the optional and 1 is default value.
-  ///
-  /// Returns List<Map> of user.
-  Future<List<Map>> getFullUser({int userId = 1}) async {
-    final db = await database;
-    return await db.rawQuery('''SELECT * 
-        FROM User 
-        INNER JOIN Image 
-        ON Image.imageId = User.imageId 
-        WHERE userId = $userId
-        ''');
-  }
-
-  /// Get Contacts from the database .
-  ///
-  /// [where] is the optional WHERE clause to select contacts. Exclude Where sting.
-  ///
-  /// Returns List<Map> of contacts.
-  Future<List<Map>> getContacts({String where}) async {
-    final db = await database;
-    return await db.rawQuery('''
-         SELECT Contact.* , Income.incomeValue , Income.incomeId , Expense.expenseValue , Expense.expenseId
-         FROM Contact
-         LEFT JOIN Expense
-         ON Contact.contactId=Expense.contactId
-         LEFT JOIN Income
-         ON Contact.contactId=Income.contactId
-         ${where ?? ''}
-          ''');
-  }
-
-  /// Get category And subcategory from the database .
-  ///
-  /// [where] is the optional WHERE clause . Exclude Where sting.
-  ///
-  /// Returns List<Map> of category And subcategory.
-  Future<List<Map>> getCategoryAndSubCategory({String where}) async {
-    final db = await database;
-    return await db.rawQuery('''
-         SELECT  ExpenseCategory.* ,
-         SubCategory.subCategoryId , SubCategory.subCategoryTitle ,
-         Image.*
-         FROM ExpenseCategory
-         LEFT JOIN SubCategory 
-         ON ExpenseCategory.expenseCategoryId=SubCategory.expenseCategoryId 
-         JOIN Image 
-         ON ExpenseCategory.imageId=Image.imageId 
-         ${where ?? ''}
-          ''');
-  }
-
-  /// Get Accounts from the database .
-  ///
-  /// [where] is the optional WHERE clause to select accounts. Exclude Where sting.
-  ///
-  /// Returns List<Map> of accounts.
-  Future<List<Map>> getAccounts({String where}) async {
-    final db = await database;
-    return await db.rawQuery('''
-         SELECT * 
-         FROM AccountCategory
-         JOIN Currency 
-         ON AccountCategory.currencyId=Currency.currencyId 
-         INNER JOIN Image 
-         ON Image.imageId = AccountCategory.imageId 
-         ${where ?? ''}
-          ''');
-  }
-
-  /// Get Incomes from the database .
-  ///
-  /// [where] is the optional WHERE clause to select incomes. Exclude Where sting.
-  ///
-  /// Returns List<Map> of incomes.
-  Future<List<Map>> getIncomes({String where}) async {
-    final db = await database;
-    return await db.rawQuery('''
-         SELECT * 
-         FROM Income
-         JOIN AccountCategory 
-         ON Income.accountCategoryId=AccountCategory.accountCategoryId 
-         JOIN Image 
-         ON AccountCategory.imageId=Image.imageId 
-         JOIN Currency 
-         ON AccountCategory.currencyId=Currency.currencyId 
-         LEFT JOIN Contact 
-         ON Income.contactId=Contact.contactId
-         ${where ?? ''}
-          ''');
-  }
-
-  /// Get expenseCategory  and image from the database .
-  ///
-  /// [where] is the optional WHERE clause to select expenseCategory. Exclude Where sting.
-  ///
-  /// Returns List<Map> of expenseCategory.
-  Future<List<Map>> expenseCategoryAndImage({String where}) async {
-    final db = await database;
-    return await db.rawQuery('''
-         SELECT * 
-         FROM ExpenseCategory
-         JOIN Image 
-         ON ExpenseCategory.imageId=Image.imageId 
-         ${where ?? ''}
-          ''');
-  }
-
-  /// Get Budgets from the database .
-  ///
-  /// [where] is the optional WHERE clause to select budgets. Exclude Where sting.
-  ///
-  /// Returns List<Map> of budgets.
-  Future<List<Map>> getBudgets({String where}) async {
-    final db = await database;
-    return await db.rawQuery('''
-         SELECT * 
-         FROM Budget
-         JOIN SubCategory 
-         ON Budget.subCategoryId=SubCategory.subCategoryId 
-         JOIN ExpenseCategory 
-         ON SubCategory.expenseCategoryId=ExpenseCategory.expenseCategoryId 
-         JOIN AccountCategory
-         ON Budget.accountCategoryId = AccountCategory.accountCategoryId 
-         JOIN Image 
-         ON ExpenseCategory.imageId=Image.imageId 
-         JOIN Currency 
-         ON AccountCategory.currencyId=Currency.currencyId 
-         ${where ?? ''}
-          ''');
-  }
 }

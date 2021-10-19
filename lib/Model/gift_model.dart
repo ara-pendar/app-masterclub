@@ -11,11 +11,11 @@ class GiftModel{
 
   var db=LocalDatabase.db;
 
-  Future<List<Gift>> getPossibleGift({@required int count}) async {
+  Future<List<Gift>> getPossibleGift({required int count}) async {
 
     var userDatabase=await db.getData(tableName: UserDb.dbTableName);
 
-    var user=UserDb.mapFromDb(userDatabase[0]);
+    var user=UserDb.mapFromDb(Map<String,dynamic>.from(userDatabase[0]));
 
     DioConnection request=new DioConnection();
 
@@ -32,11 +32,11 @@ class GiftModel{
     throw new Exception();
   }
 
-  Future<List<Gift>> getAllGift({@required int count}) async {
+  Future<List<Gift>> getAllGift({required int count}) async {
 
     var userDatabase=await db.getData(tableName: UserDb.dbTableName);
 
-    var user=UserDb.mapFromDb(userDatabase[0]);
+    var user=UserDb.mapFromDb( Map<String,dynamic>.from(userDatabase[0]));
 
     DioConnection request=new DioConnection();
 
@@ -53,11 +53,11 @@ class GiftModel{
     throw new Exception();
   }
 
-  Future<List<UserRequestedGift>> getUserGift({@required int count}) async {
+  Future<List<UserRequestedGift>> getUserGift({required int count}) async {
 
     var userDatabase=await db.getData(tableName: UserDb.dbTableName);
 
-    var user=UserDb.mapFromDb(userDatabase[0]);
+    var user=UserDb.mapFromDb(Map<String,dynamic>.from(userDatabase[0]));
 
     DioConnection request=new DioConnection();
 
@@ -74,11 +74,11 @@ class GiftModel{
     throw new Exception();
   }
 
-  Future<ResultValue> checkGift(int giftId) async {
+  Future<ResultValue?> checkGift(int giftId) async {
     ResultValue resultValue=new ResultValue();
     var userDatabase=await db.getData(tableName: UserDb.dbTableName);
 
-    var user=UserDb.mapFromDb(userDatabase[0]);
+    var user=UserDb.mapFromDb(Map<String,dynamic>.from(userDatabase[0]));
 
     DioConnection request=new DioConnection();
 
@@ -101,7 +101,7 @@ class GiftModel{
 }
 
 class ResultValue{
-  String title;
-  String message;
-  bool isSuccessed;
+  String? title;
+  String? message;
+  bool? isSuccessed;
 }

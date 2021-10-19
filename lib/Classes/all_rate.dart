@@ -1,9 +1,9 @@
 class AllRate{
-  num id;
-  String title;
-  num fromScore;
-  num toScore;
-  num factor;
+  late int id;
+  late String title;
+  late double fromScore;
+  late double toScore;
+  late double factor;
 
   AllRate();
 

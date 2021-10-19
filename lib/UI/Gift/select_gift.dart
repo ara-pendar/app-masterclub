@@ -13,9 +13,9 @@ class _SelectGiftPageState extends State<SelectGiftPage> {
 
   bool onLoading=true;
   bool errorFromServer=false;
-  List<Gift> gifts;
+  List<Gift> gifts=[];
 
-  num count=0;
+  int count=0;
 
   @override
   void initState() {
@@ -68,7 +68,7 @@ class _SelectGiftPageState extends State<SelectGiftPage> {
                       placeholder: (context, url) => CircularProgressIndicator(),
                       errorWidget:(context, url, error) => Image.asset("assets/images/gift_icon.png"),
                     ),
-                    title: Text(gifts[index].title),
+                    title: Text(gifts[index].title!),
                     subtitle:Text(" امتیاز "+gifts[index].score.toString()),
                   ),
                 ),

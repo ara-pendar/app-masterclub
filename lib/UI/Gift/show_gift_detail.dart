@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 
 class ShowGiftDetail extends StatefulWidget {
   final Gift gift;
-  const ShowGiftDetail({Key key,@required this.gift}) : super(key: key);
+  const ShowGiftDetail({Key? key,required this.gift}) : super(key: key);
   @override
   _ShowGiftDetailState createState() => _ShowGiftDetailState();
 }
@@ -16,7 +16,7 @@ class _ShowGiftDetailState extends State<ShowGiftDetail> {
 
   bool readyForView=false;
   var db=LocalDatabase.db;
-  UserDb user;
+  late UserDb user;
 
 
   @override
@@ -28,7 +28,7 @@ class _ShowGiftDetailState extends State<ShowGiftDetail> {
 
   getUserData() async {
     var userCheck=await db.getData(tableName: UserDb.dbTableName);
-    user=UserDb.mapFromDb(userCheck[0]);
+    user=UserDb.mapFromDb(Map<String,dynamic>.from(userCheck[0]));
     setState(() {
       readyForView=true;
     });
@@ -62,7 +62,7 @@ class _ShowGiftDetailState extends State<ShowGiftDetail> {
                       child:Row(
                         children: [
                           Icon(Icons.card_giftcard,color: Colors.red,),
-                          Text(widget.gift.title),
+                          Text(widget.gift.title!),
 
                         ],
                       ),
@@ -78,15 +78,15 @@ class _ShowGiftDetailState extends State<ShowGiftDetail> {
                     Divider(),
                     Padding(
                       padding: const EdgeInsets.all(8.0),
-                      child: Text(" شهر: " + user.userCityName),
+                      child: Text(" شهر: " + user.userCityName!),
                     ),
                     Padding(
                       padding: const EdgeInsets.all(8.0),
-                      child: Text(" آدرس: " + user.userBranchAddress),
+                      child: Text(" آدرس: " + user.userBranchAddress!),
                     ),
                     Padding(
                       padding: const EdgeInsets.all(8.0),
-                      child: Text(" تلفن: " + user.userMobile),
+                      child: Text(" تلفن: " + user.userMobile!),
                     ),
                     Padding(
                       padding: const EdgeInsets.all(8.0),
@@ -141,7 +141,7 @@ class _ShowGiftDetailState extends State<ShowGiftDetail> {
         // return object of type Dialog
         return AlertDialog(
           title: new Text("نتیجه ثبت درخواست جایزه"),
-          content: new Text(resultValue.message),
+          content: new Text(resultValue.message!),
           actions: <Widget>[
             // usually buttons at the bottom of the dialog
             new FlatButton(

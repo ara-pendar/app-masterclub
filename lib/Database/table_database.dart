@@ -7,8 +7,7 @@ class TableDatabase {
   /// [version] is version of database. version should be non-null.
   ///
   /// Return List<String> of queries.
-  static List<String> getTables({@required int version}) {
-    assert(version != null);
+  static List<String> getTables({required int version}) {
     return [
       //user Table
       '''

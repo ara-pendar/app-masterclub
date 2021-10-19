@@ -11,18 +11,17 @@ import 'package:connectivity/connectivity.dart';
 import 'package:flutter/material.dart';
 
 
-
 class MainModel  extends ChangeNotifier {
 
   bool errorToLoad = false;
   var db=LocalDatabase.db;
-  UserBaseInfo userBaseInfo;
-  UserDb user;
+  UserBaseInfo? userBaseInfo;
+  UserDb? user;
 
   MainModel();
 
-  startApp({@required GlobalKey<
-      ScaffoldState> scaffoldKey, @required BuildContext context}) async {
+  startApp({required GlobalKey<
+      ScaffoldState> scaffoldKey, required BuildContext context}) async {
 
     var resultConnectivity = await checkConnectivity();
     if (!resultConnectivity) {
@@ -37,7 +36,7 @@ class MainModel  extends ChangeNotifier {
                 FlatButton(
                   onPressed: () async {
                     startApp(scaffoldKey: scaffoldKey, context: context);
-                    scaffoldKey.currentState.hideCurrentSnackBar();
+                    ScaffoldMessenger.of(context).hideCurrentSnackBar();
                     errorToLoad = false;
                     notifyListeners();
                     return;
@@ -51,7 +50,7 @@ class MainModel  extends ChangeNotifier {
           )
 
       );
-      scaffoldKey.currentState.showSnackBar(snackBar);
+      ScaffoldMessenger.of(context).showSnackBar(snackBar);
       errorToLoad = true;
       notifyListeners();
       return;
@@ -97,7 +96,7 @@ class MainModel  extends ChangeNotifier {
 
   setUserData() async {
     var userDatabase=await db.getData(tableName: UserDb.dbTableName);
-    user=UserDb.mapFromDb(userDatabase[0]);
+    user=UserDb.mapFromDb(Map<String,dynamic>.from(userDatabase[0]));
     notifyListeners();
   }
 
@@ -106,19 +105,19 @@ class MainModel  extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<UserBaseInfo> getUserBaseDataFromServer() async {
+  Future<UserBaseInfo?> getUserBaseDataFromServer() async {
 
     var userDatabase=await db.getData(tableName: UserDb.dbTableName);
 
-    user=UserDb.mapFromDb(userDatabase[0]);
+    user=UserDb.mapFromDb(Map<String,dynamic>.from(userDatabase[0]));
 
     DioConnection request=new DioConnection();
 
     try{
-      ResponseRequest response=await request.makePostRequest(loginAddress,mapData: {"username":user.username,"password":user.password});
+      ResponseRequest response=await request.makePostRequest(loginAddress,mapData: {"username":user?.username,"password":user?.password});
 
       if(response.statusCode==200){
-        var mapForDb=UserDb().mapForDb(response.jsonData["User"],user.username,user.password,response.jsonData["Token"]);
+        var mapForDb=UserDb().mapForDb(response.jsonData["User"],user?.username??"",user?.password??"",response.jsonData["Token"]);
         await db.deleteData(tableName: UserDb.dbTableName);
         await db.insertData(tableName: UserDb.dbTableName, item: mapForDb);
         return UserBaseInfo.fromMap(response.jsonData["userBaseInfo"]);

@@ -18,7 +18,7 @@ class CheckPhonePage extends StatefulWidget {
 class _CheckPhonePageState extends State<CheckPhonePage> {
 
   GlobalKey<FormState> _keyForm=new GlobalKey();
-  String phone;
+  late String phone;
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +68,7 @@ class _CheckPhonePageState extends State<CheckPhonePage> {
                                 child: TextFormField(
                                   keyboardType:TextInputType.number,
                                   validator: (value){
-                                    if(value.isEmpty)
+                                    if(value==null || value.isEmpty)
                                       return "لطفا شماره همراه خود را وارد نمایید";
 
                                     if(value.length!=11 && value.substring(0,2)!="09")
@@ -108,7 +108,7 @@ class _CheckPhonePageState extends State<CheckPhonePage> {
                                         color: Color(0xFFe8ec7b),
                                         child: Text("ثبت نام",style: TextStyle(fontSize: 18)),
                                         onPressed: () async {
-                                          if(_keyForm.currentState.validate()){
+                                          if(_keyForm.currentState!.validate()){
                                             Progressbar progressbar=new Progressbar(context:context );
                                             progressbar.onLoading();
                                             var result=await UserModel().validateMobile(mobile:phone);

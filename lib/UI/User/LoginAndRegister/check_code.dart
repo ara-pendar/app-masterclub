@@ -13,7 +13,7 @@ import 'register_page.dart';
 class CheckCodePage extends StatefulWidget {
   final String mobile;
 
-  const CheckCodePage({Key key, @required this.mobile}) : super(key: key);
+  const CheckCodePage({Key? key, required this.mobile}) : super(key: key);
 
   @override
   _CheckCodePageState createState() => _CheckCodePageState();
@@ -21,7 +21,7 @@ class CheckCodePage extends StatefulWidget {
 
 class _CheckCodePageState extends State<CheckCodePage> {
   GlobalKey<FormState> _keyForm = new GlobalKey();
-  String code;
+  late String code;
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +64,7 @@ class _CheckCodePageState extends State<CheckCodePage> {
                                 child: TextFormField(
                                   keyboardType: TextInputType.number,
                                   validator: (value) {
-                                    if (value.isEmpty) return "لطفا کدتاییدی را وارد نمایید";
+                                    if (value==null || value.isEmpty) return "لطفا کدتاییدی را وارد نمایید";
                                     return null;
                                   },
                                   onChanged: (value) {
@@ -98,7 +98,7 @@ class _CheckCodePageState extends State<CheckCodePage> {
                                         color: Color(0xFFe8ec7b),
                                         child: Text("ثبت نام", style: TextStyle(fontSize: 18)),
                                         onPressed: () async {
-                                          if (_keyForm.currentState.validate()) {
+                                          if (_keyForm.currentState!.validate()) {
                                             Progressbar progressbar = new Progressbar(context: context);
                                             progressbar.onLoading();
                                             var result = await UserModel().validateCode(mobile: widget.mobile, code: code);

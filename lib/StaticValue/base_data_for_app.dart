@@ -1,8 +1,8 @@
-const num appVersion=1;
+const int appVersion=1;
 
 // database
 const String baseDatabaseName="Club.db";
-const num currentDatabaseVersion=1;
+const int currentDatabaseVersion=1;
 
 
 

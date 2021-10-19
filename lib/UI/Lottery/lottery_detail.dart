@@ -10,7 +10,7 @@ class LotteryDetail extends StatefulWidget {
   final Lottery lottery;
   final TypeOfLottery typeOfLottery;
 
-  const LotteryDetail({Key key,@required this.lottery,@required this.typeOfLottery}) : super(key: key);
+  const LotteryDetail({Key? key,required this.lottery,required this.typeOfLottery}) : super(key: key);
 
   @override
   _LotteryDetailState createState() => _LotteryDetailState();
@@ -22,13 +22,13 @@ class _LotteryDetailState extends State<LotteryDetail> {
 
   bool onLoading=true;
   bool errorFromServer=false;
-  Lottery lottery;
-  TypeOfLottery typeOfLottery;
-  List<Winner> winners;
+  late Lottery lottery;
+  late TypeOfLottery typeOfLottery;
+  List<Winner> winners=[];
   GlobalKey<FormState> _keyForm=new GlobalKey<FormState>();
   //List<Gift> gifts;
 
-  num count=0;
+  int count=0;
 
   @override
   void initState() {
@@ -124,7 +124,7 @@ class _LotteryDetailState extends State<LotteryDetail> {
                       child: ListView.builder(
                           itemCount: winners.length,
                           itemBuilder: (context,index){
-                            return Text(winners[index].name + " " + winners[index].family);
+                            return Text(winners[index].name! + " " + winners[index].family!);
                           }),
                     )
                   ]
@@ -182,7 +182,7 @@ class _LotteryDetailState extends State<LotteryDetail> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          content: new Text(resultStatus.message),
+          content: new Text(resultStatus.message!),
           actions: <Widget>[
             new FlatButton(
               child: new Text("متوجه شدم"),

@@ -12,7 +12,7 @@ class RegisterPage extends StatefulWidget {
   final StateShopBankType stateShopType;
   final String code;
   final String mobile;
-  const RegisterPage({Key key,@required this.stateShopType,@required this.code,@required this.mobile}) : super(key: key);
+  const RegisterPage({Key? key,required this.stateShopType,required this.code,required this.mobile}) : super(key: key);
   @override
   _RegisterPageState createState() => _RegisterPageState();
 }
@@ -21,45 +21,45 @@ class _RegisterPageState extends State<RegisterPage> {
 
   bool doesValidationError=false;
   GlobalKey<FormState> _keyForm=new GlobalKey();
-  String firstName;
-  String lastName;
-  String nationalCode;
-  String branchName;
-  String branchAddress;
-  String mobile;
-  String phone;
-  String postalCode;
-  String bankAccountNumber;
-  String cardBank;
+  String? firstName;
+  String? lastName;
+  String? nationalCode;
+  String? branchName;
+  String? branchAddress;
+  String? mobile;
+  String? phone;
+  String? postalCode;
+  String? bankAccountNumber;
+  String? cardBank;
 
   List<DropdownMenuItem<int>> stateList=[];
-  int _currentState;
+  int? _currentState;
 
   List<DropdownMenuItem<int>> cityList=[];
-  int _currentCity;
+  int? _currentCity;
 
   List<DropdownMenuItem<int>> shopTypeList=[];
-  int _currentShopType;
+  int? _currentShopType;
 
   List<DropdownMenuItem<int>> bankTypeList=[];
-  int _currentBankType;
+  int? _currentBankType;
 
   fillStateAndShopType() async {
     widget.stateShopType.states.forEach((state) {
       stateList.add(
-          DropdownMenuItem(value: state.id,child:Text(state.title),)
+          DropdownMenuItem(value: state.id,child:Text(state.title!),)
       );
     });
 
     widget.stateShopType.shopType.forEach((shopType) {
       shopTypeList.add(
-          DropdownMenuItem(value: shopType.id,child:Text(shopType.title),)
+          DropdownMenuItem(value: shopType.id,child:Text(shopType.title!),)
       );
     });
 
     widget.stateShopType.bankType.forEach((shopType) {
       bankTypeList.add(
-          DropdownMenuItem(value: shopType.id,child:Text(shopType.title),)
+          DropdownMenuItem(value: shopType.id,child:Text(shopType.title!),)
       );
     });
 
@@ -132,7 +132,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                 data:Theme.of(context).copyWith(accentColor: Colors.white),
                                 child: TextFormField(
                                   validator: (value){
-                                    if(value.isEmpty)
+                                    if(value==null || value.isEmpty)
                                       return "لطفا نام را وارد نمایید";
 
                                     return null;
@@ -161,7 +161,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                 data:Theme.of(context).copyWith(accentColor: Colors.white),
                                 child: TextFormField(
                                   validator: (value){
-                                    if(value.isEmpty)
+                                    if(value==null || value.isEmpty)
                                       return "لطفا نام خانوادگی را وارد نمایید";
 
                                     return null;
@@ -190,7 +190,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                 child: TextFormField(
                                   keyboardType: TextInputType.number,
                                   validator: (value){
-                                    if(value.isEmpty)
+                                    if(value==null || value.isEmpty)
                                       return "لطفا کدملی خود را وارد نمایید";
                                     else if(value.length!=10)
                                       return "کدملی 10 رقم می باشد";
@@ -220,7 +220,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                 data:Theme.of(context).copyWith(accentColor: Colors.white),
                                 child: TextFormField(
                                   validator: (value){
-                                    if(value.isEmpty)
+                                    if(value==null || value.isEmpty)
                                       return "آدرس فروشگاه را وارد نمایید";
                                     return null;
                                   },
@@ -247,7 +247,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                 data:Theme.of(context).copyWith(accentColor: Colors.white),
                                 child: TextFormField(
                                   validator: (value){
-                                    if(value.isEmpty)
+                                    if(value==null || value.isEmpty)
                                       return "نام فروشگاه را وارد نمایید";
                                     return null;
                                   },
@@ -289,7 +289,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                     ),
                                     value: _currentShopType,
                                     items: shopTypeList,
-                                    onChanged: (int value) {
+                                    onChanged: (int? value) {
                                       setState(() {
                                         _currentShopType=value;
                                       });
@@ -305,7 +305,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                 child: TextFormField(
                                   keyboardType: TextInputType.number,
                                   validator: (value){
-                                    if(value.isEmpty)
+                                    if(value==null || value.isEmpty)
                                       return "لطفا تلفن خود را وارد نمایید";
 
                                     return null;
@@ -334,7 +334,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                 child: TextFormField(
                                   keyboardType: TextInputType.number,
                                   validator: (value){
-                                    if(value.isEmpty)
+                                    if(value==null || value.isEmpty)
                                       return "لطفا کدپستی خود را وارد نمایید";
 
                                     if(value.length!=10)
@@ -379,7 +379,8 @@ class _RegisterPageState extends State<RegisterPage> {
                                     ),
                                     value: _currentState,
                                     items: stateList,
-                                    onChanged: (int value) async {
+                                    onChanged: (int? value) async {
+                                      if(value==null) return;
                                       Progressbar progressbar=new Progressbar(context: context);
                                       progressbar.onLoading();
                                       var result= await UserModel().getCityBasedOnState(stateId: value);
@@ -417,7 +418,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                     ),
                                     value: _currentCity,
                                     items: cityList,
-                                    onChanged: (int value) {
+                                    onChanged: (int? value) {
                                       setState(() {
                                         _currentCity=value;
                                       });
@@ -447,7 +448,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                     ),
                                     value: _currentBankType,
                                     items: bankTypeList,
-                                    onChanged: (int value) {
+                                    onChanged: (int? value) {
                                       setState(() {
                                         _currentBankType=value;
                                       });
@@ -463,7 +464,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                 child: TextFormField(
                                   keyboardType: TextInputType.number,
                                   validator: (value){
-                                    if(value.isEmpty)
+                                    if(value==null || value.isEmpty)
                                       return "لطفا شماره حساب خود را وارد نمایید";
                                     return null;
                                   },
@@ -521,7 +522,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                         color: Color(0xFFe8ec7b),
                                         child: Text("ثبت نام",style: TextStyle(fontSize: 18)),
                                         onPressed: () async {
-                                          if(_keyForm.currentState.validate()){
+                                          if(_keyForm.currentState!.validate()){
                                             setState(() {
                                               doesValidationError=false;
                                             });
@@ -547,7 +548,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                             var result= await UserModel().singUpUser(user);
                                             progressbar.dismiss();
                                             if(result){
-                                              Fluttertoast.showToast(msg: "اطلاعات با موفقیت ثبت شد",gravity: ToastGravity.CENTER);
+                                              Fluttertoast.showToast(msg: "ثبت نام شما انجام شد منتظر تایید حساب باشید");
                                               Navigator.of(context).popUntil((route) => route.isFirst);
                                             }
 

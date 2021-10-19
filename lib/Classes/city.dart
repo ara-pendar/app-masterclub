@@ -1,8 +1,8 @@
 class  City{
 
-  num id;
-  String title;
-  num stateId;
+  late int id;
+  late String title;
+  late int stateId;
 
   City();
 
@@ -13,7 +13,7 @@ class  City{
   }
 
   List<City> getAllShopType(List city){
-    List<City> allCities=new List<City>();
+    List<City> allCities=[];
     allCities=city.map((shop) => City.fromServer(shop)).toList();
     return allCities;
   }

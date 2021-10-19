@@ -18,7 +18,7 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
 
   GlobalKey<FormState> _keyForm=new GlobalKey();
-  String username, password;
+  String? username, password;
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +75,7 @@ class _LoginPageState extends State<LoginPage> {
                                 data:Theme.of(context).copyWith(accentColor: Colors.white),
                                 child: TextFormField(
                                   validator: (value){
-                                    if(value.isEmpty)
+                                    if(value==null || value.isEmpty)
                                       return "لطفا نام کاربری را وارد نمایید";
 
                                     return null;
@@ -104,7 +104,7 @@ class _LoginPageState extends State<LoginPage> {
                                 data:Theme.of(context).copyWith(accentColor: Colors.white),
                                 child: TextFormField(
                                   validator: (value){
-                                    if(value.isEmpty)
+                                    if(value==null || value.isEmpty)
                                       return "لطفا رمز کاربری را وارد نمایید";
 
                                     return null;
@@ -141,17 +141,18 @@ class _LoginPageState extends State<LoginPage> {
                                         color: Color(0xFFe8ec7b),
                                         child: Text("ورود",style: TextStyle(fontSize: 18)),
                                         onPressed: () async {
-                                          if(_keyForm.currentState.validate()){
+                                          if(_keyForm.currentState!.validate()){
                                             Progressbar progressbar=new Progressbar(context:context );
                                             progressbar.onLoading();
-                                            var result=await UserModel().login(username: username,password: password);
+                                            var result=await UserModel().login(username: username!,password: password!);
                                             progressbar.dismiss();
                                             if(result!=null){
                                               Fluttertoast.showToast(msg: "ورود با موفقیت!",gravity: ToastGravity.CENTER);
                                               await Provider.of<MainModel>(context,listen: false).setUserData();
                                               Provider.of<MainModel>(context,listen: false).updateUserBaseInfo(result);
-                                              return Navigator.pushReplacement(
+                                              Navigator.pushReplacement(
                                                   context, MaterialPageRoute(builder: (context) => MainLayout()));
+                                              return;
                                             }
                                           }
                                         },

@@ -12,9 +12,9 @@ class _AllGiftsPageState extends State<AllGiftsPage> {
 
   bool onLoading=true;
   bool errorFromServer=false;
-  List<Gift> gifts;
+  List<Gift> gifts=[];
 
-  num count=0;
+  int count=0;
 
   @override
   void initState() {
@@ -61,10 +61,10 @@ class _AllGiftsPageState extends State<AllGiftsPage> {
                   children: [
                     ListTile(
                       leading: Image.asset("assets/images/gift_icon.png",width: 30,height: 30,),
-                      title: Text(gifts[index].title),
+                      title: Text(gifts[index].title!),
                       subtitle:Padding(
                         padding: const EdgeInsets.only(top:16.0),
-                        child: Text(" رده کاربری "+gifts[index].rate.title),
+                        child: Text(" رده کاربری "+gifts[index].rate.title!),
                       ),
                     ),
                     Divider(),

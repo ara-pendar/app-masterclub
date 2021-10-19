@@ -13,8 +13,8 @@ class _NewCardPageState extends State<NewCardPage> {
 
   ShopStatus shopStatus=ShopStatus.FromAgent;
   GlobalKey<FormState> _keyForm=new GlobalKey<FormState>();
-  String nameSeller;
-  String code;
+  late String nameSeller;
+  late String code;
 
   var textEditController = TextEditingController();
 
@@ -51,9 +51,9 @@ class _NewCardPageState extends State<NewCardPage> {
                           Radio(
                             value: ShopStatus.FromAgent,
                             groupValue: shopStatus,
-                            onChanged: (ShopStatus value) {
+                            onChanged: (ShopStatus? value) {
                               setState(() {
-                                shopStatus = value;
+                                shopStatus = value??ShopStatus.FromAgent;
                               });
                             },
                           ),
@@ -67,9 +67,9 @@ class _NewCardPageState extends State<NewCardPage> {
                           Radio(
                             value: ShopStatus.Indirect,
                             groupValue: shopStatus,
-                            onChanged: (ShopStatus value) {
+                            onChanged: (ShopStatus? value) {
                               setState(() {
-                                shopStatus = value;
+                                shopStatus = value??ShopStatus.FromAgent;
                               });
                             },
                           ),
@@ -84,7 +84,7 @@ class _NewCardPageState extends State<NewCardPage> {
                 padding: const EdgeInsets.all(8.0),
                 child: TextFormField(
                   validator: (value){
-                    if(value.isEmpty){
+                    if( value==null || value.isEmpty){
                       if(shopStatus==ShopStatus.FromAgent){
                         return "نام نماینده را وارد نمایید";
                       }else{
@@ -115,7 +115,7 @@ class _NewCardPageState extends State<NewCardPage> {
                 child: TextFormField(
                   controller: textEditController,
                   validator: (value){
-                    if(value.isEmpty){
+                    if(value==null || value.isEmpty){
                       return "شماره کارت را وارد نمایید";
                     }
 
@@ -168,7 +168,7 @@ class _NewCardPageState extends State<NewCardPage> {
                           color: Color(0xFFe8ec7b),
                           child: Text("ثبت کارت جدید",style: TextStyle(fontSize: 18)),
                           onPressed: () async {
-                            if(_keyForm.currentState.validate()){
+                            if(_keyForm.currentState!.validate()){
                                Progressbar progressbar=new Progressbar(context:context );
                               progressbar.onLoading();
                               var result=await UserModel().addNewCard(sellerName: nameSeller, code: code, hasBuyDirectly: shopStatus==ShopStatus.FromAgent ? true : false);
@@ -199,7 +199,7 @@ class _NewCardPageState extends State<NewCardPage> {
             title: Center(child: Text('نتیجه ثبت کارت', style: TextStyle(
                 fontSize: 16
             ),),),
-            content: Text(resultStatus.message),
+            content: Text(resultStatus.message!),
             actions: [
               GestureDetector(
                 onTap: (){

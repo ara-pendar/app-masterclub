@@ -4,13 +4,13 @@ class StateShopBankType{
   final List<ShopType> shopType;
   final List<BankType> bankType;
 
-  StateShopBankType({this.bankType,this.states, this.shopType});
+  StateShopBankType({required this.bankType,required this.states, required this.shopType});
 
 }
 
 class States{
-  num id;
-  String title;
+  int? id;
+  String? title;
 
   States();
 
@@ -20,7 +20,7 @@ class States{
   }
 
   List<States> getAllStates(List state){
-    List<States> allStates=new List<States>();
+    List<States> allStates=[];
     allStates=state.map((state) => States.fromServer(state)).toList();
     return allStates;
   }
@@ -28,11 +28,13 @@ class States{
 }
 
 class ShopType{
-  bool disabled;
-  var group;
-  bool selected;
-  String text;
-  num value;
+  bool? disabled;
+  String? group;
+  bool? selected;
+  String? text;
+  int? value;
+  int? id;
+  String? title;
 
   ShopType();
 
@@ -44,8 +46,7 @@ class ShopType{
     this.value=int.parse(state["Value"]);
   }
 
-  int id;
-  String title;
+
 
   ShopType.fromServer2(Map<String,dynamic> state){
     this.id=state["Id"];
@@ -53,7 +54,7 @@ class ShopType{
   }
 
   List<ShopType> getAllShopType(List shopType){
-    List<ShopType> allShopType=new List<ShopType>();
+    List<ShopType> allShopType=[];
     allShopType=shopType.map((shop) => ShopType.fromServer2(shop)).toList();
     return allShopType;
   }
@@ -61,8 +62,8 @@ class ShopType{
 
 class BankType{
 
-  int id;
-  String title;
+  int? id;
+  String? title;
 
   BankType();
 

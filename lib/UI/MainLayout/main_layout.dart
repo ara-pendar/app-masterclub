@@ -29,7 +29,7 @@ class _MainLayoutState extends State<MainLayout> {
     );
   }
 
-  DateTime currentBackPressTime;
+  late DateTime currentBackPressTime;
 
   Future<bool> onWillPop() {
     DateTime now = DateTime.now();

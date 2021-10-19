@@ -1,9 +1,9 @@
 class HistoryUserScore{
-  String title;
-  String date;
-  String dateShamsi;
-  num score;
-  num scoreLogType;
+  late String title;
+  late String date;
+  late String dateShamsi;
+  late double score;
+  late int scoreLogType;
 
   HistoryUserScore();
 

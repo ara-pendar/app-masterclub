@@ -1,8 +1,8 @@
 class UserBaseInfo {
-  num score;
-  num scoreTotal;
-  String rate;
-  num totalRegisteredCard;
+  int? score;
+  int? scoreTotal;
+  String? rate;
+  int? totalRegisteredCard;
 
 
   UserBaseInfo.fromMap(Map data){

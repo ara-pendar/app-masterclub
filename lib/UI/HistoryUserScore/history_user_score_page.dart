@@ -12,8 +12,8 @@ class _HistoryUserScorePageState extends State<HistoryUserScorePage> {
 
   bool onLoading=true;
   bool errorFromServer=false;
-  List<HistoryUserScore> historyUserScores;
-  num count=0;
+  List<HistoryUserScore> historyUserScores=[];
+  int count=0;
 
   @override
   void initState() {
@@ -23,7 +23,8 @@ class _HistoryUserScorePageState extends State<HistoryUserScorePage> {
 
   getBaseDataFromSever() async {
     try{
-      historyUserScores=await UserModel().getUserScore(code: count);
+      var result=await UserModel().getUserScore(code: count);
+      historyUserScores=result??[];
       setState(() {
         onLoading=false;
         errorFromServer=false;

@@ -1,9 +1,13 @@
+import 'dart:convert';
+
 import 'package:club_customer/Classes/all_rate.dart';
 import 'package:club_customer/Classes/city.dart';
+import 'package:club_customer/Classes/encyclopedia.dart';
 import 'package:club_customer/Classes/history_user_score.dart';
 import 'package:club_customer/Classes/result_status.dart';
 import 'package:club_customer/Classes/state_shoptype.dart';
 import 'package:club_customer/Classes/user_base_info.dart';
+import 'package:club_customer/Classes/user_message.dart';
 import 'package:club_customer/Database/Classes/user_db.dart';
 import 'package:club_customer/Database/LocalDatabase.dart';
 import 'package:club_customer/ServerConnection/api_address.dart';
@@ -17,7 +21,7 @@ class UserModel{
 
   var db=LocalDatabase.db;
 
-  Future<UserBaseInfo> login({String username,String password}) async {
+  Future<UserBaseInfo?> login({required String username,required String password}) async {
 
     DioConnection request=new DioConnection();
     try{
@@ -39,7 +43,7 @@ class UserModel{
 
   }
 
-  Future<List<AllRate>> getAllRating () async {
+  Future<List<AllRate>?> getAllRating () async {
 
     DioConnection request=new DioConnection();
     try{
@@ -56,7 +60,7 @@ class UserModel{
   }
 
 
-  Future<StateShopBankType> getAllStatesAndShopType() async {
+  Future<StateShopBankType?> getAllStatesAndShopType() async {
     DioConnection request=new DioConnection();
     try{
       ResponseRequest response=await request.makePostRequest(GetStateAndShopType);
@@ -74,7 +78,7 @@ class UserModel{
   }
 
 
-  Future<List<City>> getCityBasedOnState({@required int stateId}) async {
+  Future<List<City>?> getCityBasedOnState({required int stateId}) async {
 
     DioConnection request=new DioConnection();
     try{
@@ -154,7 +158,7 @@ class UserModel{
           "userCityId":userDb.userCityId,
         };
 
-        await db.updateData(tableName: UserDb.dbTableName,item: mapDataForDb);
+        await db.updateData(UserDb.dbTableName,mapDataForDb);
         return true;
       }
     }catch(e){
@@ -165,10 +169,10 @@ class UserModel{
     return false;
   }
 
-  Future<ResultStatus> addNewCard({@required String sellerName,@required String code,@required bool hasBuyDirectly}) async {
+  Future<ResultStatus?> addNewCard({required String sellerName,required String code,required bool hasBuyDirectly}) async {
     var userDatabase=await db.getData(tableName: UserDb.dbTableName);
 
-    var user=UserDb.mapFromDb(userDatabase[0]);
+    var user=UserDb.mapFromDb(Map<String,dynamic>.from(userDatabase[0]));
 
     DioConnection request=new DioConnection();
 
@@ -180,7 +184,7 @@ class UserModel{
         ResultStatus resultStatus=new ResultStatus();
         Map data=response.jsonData["ResultStatus"];
         resultStatus.title=data["Title"];
-        resultStatus.isSuccessed=data["IsSuccessed"];
+        resultStatus.isSucceed=data["IsSuccessed"];
         resultStatus.message=data["Message"];
 
         return resultStatus;
@@ -195,11 +199,11 @@ class UserModel{
   }
 
 
-  Future<List<HistoryUserScore>> getUserScore({int code}) async {
+  Future<List<HistoryUserScore>?> getUserScore({required int code}) async {
 
     var userDatabase=await db.getData(tableName: UserDb.dbTableName);
 
-    var user=UserDb.mapFromDb(userDatabase[0]);
+    var user=UserDb.mapFromDb(Map<String,dynamic>.from(userDatabase[0]));
 
     DioConnection request=new DioConnection();
 
@@ -217,7 +221,7 @@ class UserModel{
     return null;
   }
 
-  Future<bool> validateMobile({String mobile}) async {
+  Future<bool> validateMobile({required String mobile}) async {
 
     DioConnection request=new DioConnection();
 
@@ -238,7 +242,7 @@ class UserModel{
 
   }
 
-  Future<StateShopBankType> validateCode({String mobile,String code}) async {
+  Future<StateShopBankType?> validateCode({required String mobile,required String code}) async {
 
     DioConnection request=new DioConnection();
 
@@ -251,6 +255,62 @@ class UserModel{
       }else if(response.statusCode==400){
         Fluttertoast.showToast(msg: response.jsonData["Message"],gravity: ToastGravity.CENTER);
         return null;
+      }
+    }catch(e){
+      debugPrint("error to login "+e.toString());
+    }
+
+    Fluttertoast.showToast(msg: "خطا در دریافت اطلاعات",gravity: ToastGravity.CENTER);
+    return null;
+
+  }
+
+  Future<List<Message>?> getUserMessage() async {
+    var userDatabase=await db.getData(tableName: UserDb.dbTableName);
+    var user=UserDb.mapFromDb(Map<String,dynamic>.from(userDatabase[0]));
+
+    DioConnection request=new DioConnection();
+
+    try{
+      ResponseRequest response=await request.makeGetRequest(getAllUserMessageListUrl,bearTokenActive: true,token: user.token);
+      if(response.statusCode==200){
+       return Message().getList(List<Map<String,dynamic>>.from(response.jsonData["Messages"]));
+      }
+    }catch(e){
+      debugPrint("error to login "+e.toString());
+    }
+
+    Fluttertoast.showToast(msg: "خطا در دریافت اطلاعات",gravity: ToastGravity.CENTER);
+    return null;
+
+  }
+
+  Future<List<Encyclopedia>?> getEncyclopedia() async {
+
+    DioConnection request=new DioConnection();
+
+    try{
+      ResponseRequest response=await request.makeGetRequest(getAllEncyclopediaListUrl);
+      if(response.statusCode==200){
+        return Encyclopedia().getList(List<Map<String,dynamic>>.from(response.jsonData["Encyclopedias"]));
+      }
+    }catch(e){
+      debugPrint("error to login "+e.toString());
+    }
+
+    Fluttertoast.showToast(msg: "خطا در دریافت اطلاعات",gravity: ToastGravity.CENTER);
+    return null;
+
+  }
+
+  Future<List<Encyclopedia>?> getEncyclopediaForSlider() async {
+
+    DioConnection request=new DioConnection();
+
+    try{
+      ResponseRequest response=await request.makeGetRequest(GetIndexPictureEncyclopediaListtUrl);
+      if(response.statusCode==200){
+        return Encyclopedia().getList(List<Map<String,dynamic>>.from(response.jsonData["Encyclopedias"]));
       }
     }catch(e){
       debugPrint("error to login "+e.toString());

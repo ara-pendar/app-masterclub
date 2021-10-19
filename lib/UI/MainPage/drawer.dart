@@ -1,16 +1,15 @@
 import 'package:club_customer/Component/progressbar.dart';
 import 'package:club_customer/Model/main_model.dart';
 import 'package:club_customer/Model/user_model.dart';
+import 'package:club_customer/UI/Encyclopedia/ecncyclopedia_list.dart';
 import 'package:club_customer/UI/Gift/gift_landing_page.dart';
 import 'package:club_customer/UI/Lottery/lottery_page.dart';
+import 'package:club_customer/UI/Message/message_list.dart';
 import 'package:club_customer/UI/NewCard/new_card_page.dart';
 import 'package:club_customer/UI/User/LoginAndRegister/edit_profile_page.dart';
 import 'package:club_customer/UI/User/LoginAndRegister/login_page.dart';
 import 'package:club_customer/UI/UserRating/user_rating_page.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 
 class DrawerWidget extends StatelessWidget {
@@ -23,7 +22,7 @@ class DrawerWidget extends StatelessWidget {
       return Container();
     }
 
-    if(userInfo?.rate==null) userInfo?.rate="-";
+    if(userInfo.rate==null) userInfo.rate="-";
     return SafeArea(
         child: ListView(
           children: [
@@ -34,8 +33,8 @@ class DrawerWidget extends StatelessWidget {
                 var result=await UserModel().getAllStatesAndShopType();
                 progressbar.dismiss();
                 if(result!=null){
-                  return Navigator.push(
-                      context, MaterialPageRoute(builder: (context) => EditProfilePage(stateShopType: result,)));
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => EditProfilePage(stateShopType: result,)));
+                  return;
                 }
               },
               child: Column(
@@ -58,9 +57,9 @@ class DrawerWidget extends StatelessWidget {
                     padding: const EdgeInsets.only(top:16),
                     child: Column(
                       children: [
-                        Text(user.userFirstName+ " "+ user.userFamily,style: TextStyle(fontSize: 18),),
+                        Text(user.userFirstName!+ " "+ user.userFamily!,style: TextStyle(fontSize: 18),),
                         SizedBox(height: 10,),
-                        Text(" رده کاربری: "+userInfo?.rate),
+                        Text(" رده کاربری: "+(userInfo.rate??"")),
                       ],
                     ),
                   ),
@@ -100,6 +99,43 @@ class DrawerWidget extends StatelessWidget {
                 child: ListTile(
                   leading: Icon(Icons.card_giftcard,color: Color(0xff5F5E5E),),
                   title: Text("قرعه کشی",style: TextStyle(fontSize: 18),),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: GestureDetector(
+                onTap: () async {
+                  Progressbar progressbar=new Progressbar(context: context);
+                  progressbar.onLoading();
+                  var result=await UserModel().getUserMessage();
+                  progressbar.dismiss();
+                  if(result!=null){
+                    Navigator.push(context, MaterialPageRoute(builder: (context)=>MessageListPage(messages: result,)));
+                  }
+
+                },
+                child: ListTile(
+                  leading: Icon(Icons.message,color: Color(0xff5F5E5E),),
+                  title: Text("پیامها",style: TextStyle(fontSize: 18),),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: GestureDetector(
+                onTap: () async {
+                  Progressbar progressbar=new Progressbar(context: context);
+                  progressbar.onLoading();
+                  var result=await UserModel().getEncyclopedia();
+                  progressbar.dismiss();
+                  if(result!=null){
+                    Navigator.push(context, MaterialPageRoute(builder: (context)=>EncyclopediaListPage(encyclopedia: result,)));
+                  }
+                },
+                child: ListTile(
+                  leading: Icon(Icons.online_prediction,color: Color(0xff5F5E5E),),
+                  title: Text("دانش نامه",style: TextStyle(fontSize: 18),),
                 ),
               ),
             ),

@@ -12,9 +12,9 @@ class _UserRatingPageState extends State<UserRatingPage> {
 
   bool onLoading=true;
   bool errorFromServer=false;
-  List<AllRate> response;
+  List<AllRate> response=[];
 
-  num count=0;
+  int count=0;
 
   @override
   void initState() {
@@ -25,7 +25,8 @@ class _UserRatingPageState extends State<UserRatingPage> {
 
   getBaseDataFromSever() async {
     try{
-      response=await UserModel().getAllRating();
+      var result=await UserModel().getAllRating();
+      response=result??[];
       setState(() {
         onLoading=false;
         errorFromServer=false;

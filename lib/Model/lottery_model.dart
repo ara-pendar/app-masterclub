@@ -16,7 +16,7 @@ class LotteryModel extends ChangeNotifier {
 
     var userDatabase=await db.getData(tableName: UserDb.dbTableName);
 
-    var user=UserDb.mapFromDb(userDatabase[0]);
+    var user=UserDb.mapFromDb(Map<String,dynamic>.from(userDatabase[0]));
 
     DioConnection request=new DioConnection();
 
@@ -42,7 +42,7 @@ class LotteryModel extends ChangeNotifier {
 
     var userDatabase=await db.getData(tableName: UserDb.dbTableName);
 
-    var user=UserDb.mapFromDb(userDatabase[0]);
+    var user=UserDb.mapFromDb(Map<String,dynamic>.from(userDatabase[0]));
 
     DioConnection request=new DioConnection();
 
@@ -60,11 +60,11 @@ class LotteryModel extends ChangeNotifier {
     throw new Exception();
   }
 
-  Future<ResultStatus> participate(int id) async {
+  Future<ResultStatus?> participate(int id) async {
 
     var userDatabase=await db.getData(tableName: UserDb.dbTableName);
 
-    var user=UserDb.mapFromDb(userDatabase[0]);
+    var user=UserDb.mapFromDb(Map<String,dynamic>.from(userDatabase[0]));
 
     DioConnection request=new DioConnection();
 
@@ -72,7 +72,7 @@ class LotteryModel extends ChangeNotifier {
       ResponseRequest response=await request.makePostRequest(participateInLotteryDetailUrl,mapData: {"id":id},bearTokenActive: true,token: user.token);
 
       if(response.statusCode==200)
-        return ResultStatus(title:response.jsonData["ResultStatus"]["Title"],message: response.jsonData["ResultStatus"]["Message"],isSuccessed: response.jsonData["ResultStatus"]["IsSuccessed"]  );
+        return ResultStatus(title:response.jsonData["ResultStatus"]["Title"],message: response.jsonData["ResultStatus"]["Message"],isSucceed: response.jsonData["ResultStatus"]["IsSuccessed"]  );
 
     }catch(e){
       debugPrint("error to login "+e.toString());

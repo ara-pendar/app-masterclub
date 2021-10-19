@@ -15,7 +15,7 @@ import 'package:provider/provider.dart';
 class EditProfilePage extends StatefulWidget {
   final StateShopBankType stateShopType;
 
-  const EditProfilePage({Key key,@required this.stateShopType}) : super(key: key);
+  const EditProfilePage({Key? key,required this.stateShopType}) : super(key: key);
   @override
   _EditProfilePageState createState() => _EditProfilePageState();
 }
@@ -24,34 +24,34 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
   var db=LocalDatabase.db;
   GlobalKey<FormState> _keyForm=new GlobalKey();
-  UserDb userDb;
-  bool readyForView=false;
-  bool doesValidationError=false;
-  String firstName;
-  String lastName;
-  String nationalCode;
-  String branchName;
-  String mobile;
+  late UserDb userDb;
+  late bool readyForView=false;
+  late bool doesValidationError=false;
+  late String firstName;
+  late String lastName;
+  late String nationalCode;
+  late String branchName;
+  late String mobile;
 
   List<DropdownMenuItem<int>> stateList=[];
-  int _currentState;
+  int? _currentState;
 
   List<DropdownMenuItem<int>> cityList=[];
-  int _currentCity;
+  int? _currentCity;
 
   List<DropdownMenuItem<int>> shopTypeList=[];
-  int _currentShopType;
+  int? _currentShopType;
 
   fillStateAndShopType() async {
     widget.stateShopType.states.forEach((state) {
       stateList.add(
-          DropdownMenuItem(value: state.id,child:Text(state.title),)
+          DropdownMenuItem(value: state.id,child:Text(state.title!),)
       );
     });
 
     widget.stateShopType.shopType.forEach((shopType) {
       shopTypeList.add(
-          DropdownMenuItem(value: shopType.value,child:Text(shopType.text),)
+          DropdownMenuItem(value: shopType.value,child:Text(shopType.text!),)
       );
     });
 
@@ -70,8 +70,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
   getUserData() async {
     var userDatabase=await db.getData(tableName: UserDb.dbTableName);
-    userDb=UserDb.mapFromDb(userDatabase[0]);
-    firstName=userDb.userFirstName;lastName=userDb.userFamily;nationalCode=userDb.userNationalCode;branchName=userDb.userBranchName;mobile=userDb.userMobile;
+    userDb=UserDb.mapFromDb( Map<String,dynamic>.from(userDatabase[0]));
+    firstName=userDb.userFirstName!;lastName=userDb.userFamily!;nationalCode=userDb.userNationalCode!;branchName=userDb.userBranchName!;mobile=userDb.userMobile!;
     setState(() {
       readyForView=true;
     });
@@ -136,7 +136,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                 child: TextFormField(
                                   initialValue: firstName,
                                   validator: (value){
-                                    if(value.isEmpty)
+                                    if(value==null || value.isEmpty)
                                       return "لطفا نام را وارد نمایید";
 
                                     return null;
@@ -166,7 +166,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                 child: TextFormField(
                                   initialValue: lastName,
                                   validator: (value){
-                                    if(value.isEmpty)
+                                    if(value==null || value.isEmpty)
                                       return "لطفا نام خانوادگی را وارد نمایید";
 
                                     return null;
@@ -196,7 +196,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                   initialValue: nationalCode,
                                   keyboardType: TextInputType.number,
                                   validator: (value){
-                                    if(value.isEmpty)
+                                    if(value==null || value.isEmpty)
                                       return "لطفا کدملی خود را وارد نمایید";
                                     else if(value.length!=10)
                                       return "کدملی 10 رقم می باشد";
@@ -228,7 +228,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                   initialValue: mobile,
                                   keyboardType: TextInputType.number,
                                   validator: (value){
-                                    if(value.isEmpty)
+                                    if(value==null || value.isEmpty)
                                       return "لطفا شماره همراه خود را وارد نمایید";
                                     else if(value.substring(0,2) !="09"  || value.length!=11)
                                       return "شماره همراه اشتباه هست";
@@ -272,7 +272,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                     ),
                                     value: _currentState,
                                     items: stateList,
-                                    onChanged: (int value) async {
+                                    onChanged: (int? value) async {
+                                      if(value==null) return;
                                       Progressbar progressbar=new Progressbar(context: context);
                                       progressbar.onLoading();
                                       var result= await UserModel().getCityBasedOnState(stateId: value);
@@ -310,7 +311,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                     ),
                                     value: _currentCity,
                                     items: cityList,
-                                    onChanged: (int value) {
+                                    onChanged: (int? value) {
                                       setState(() {
                                         _currentCity=value;
                                       });
@@ -326,7 +327,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                 child: TextFormField(
                                   initialValue: branchName,
                                   validator: (value){
-                                    if(value.isEmpty)
+                                    if(value==null || value.isEmpty)
                                       return "نام فروشگاه را وارد نمایید";
                                     return null;
                                   },
@@ -368,7 +369,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                     ),
                                     value: _currentShopType,
                                     items: shopTypeList,
-                                    onChanged: (int value) {
+                                    onChanged: (int? value) {
                                       setState(() {
                                         _currentShopType=value;
                                       });
@@ -391,7 +392,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                         color: Color(0xff000066),
                                         child: Text("ویرایش",style: TextStyle(fontSize: 18,color: Colors.white)),
                                         onPressed: () async {
-                                          if(_keyForm.currentState.validate()){
+                                          if(_keyForm.currentState!.validate()){
                                             setState(() {
                                               doesValidationError=false;
                                             });

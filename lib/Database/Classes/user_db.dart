@@ -2,31 +2,31 @@ class UserDb{
 
   static String dbTableName="User";
 
-  num userId;
-  String userFirstName;
-  String userFamily;
-  String userNationalCode;
-  String userBranchName;
-  String userCodeMedicalCouncil;
-  String userBranchAddress;
-  int userCityId;
-  String userCityName;
-  int userStateId;
-  String userStateName;
-  String userMobile;
-  String username;
-  String password;
-  String token;
-  String branchAddress;
-  String cardNumber;
-  String accountNumber;
-  String postalCode;
-  int bankTypeId;
-  String code;
+  int? userId;
+  String? userFirstName;
+  String? userFamily;
+  String? userNationalCode;
+  String? userBranchName;
+  String? userCodeMedicalCouncil;
+  String? userBranchAddress;
+  int? userCityId;
+  String? userCityName;
+  int? userStateId;
+  String? userStateName;
+  String? userMobile;
+  String? username;
+  String? password;
+  String? token;
+  String? branchAddress;
+  String? cardNumber;
+  String? accountNumber;
+  String? postalCode;
+  int? bankTypeId;
+  String? code;
 
 
   //not in database
-  int storeTypeId;
+  int? storeTypeId;
 
   UserDb.signUp({
     this.userId,

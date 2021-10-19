@@ -2,27 +2,27 @@ import 'dart:core';
 import 'gift.dart';
 
 class UserRequestedGift{
-  num id;
-  num userId;
-  num giftId;
-  DateTime requestDate;
-  String requestDateShamsi;
-  String requestDateShamsiTime;
-  num score;
-  num credit;
-  bool isSend;
-  DateTime sendDate;
-  String sendDateShamsi;
-  String sendDateShamsiTime;
-  String accountNumber;
-  String transactionNumber;
-  DateTime payOffDate;
-  String payOffDateShamsi;
-  String price;
-  String exportNumber;
-  DateTime exportDate;
-  String exportDateShamsi;
-  Gift gift;
+  late int id;
+  late int userId;
+  late int giftId;
+  DateTime? requestDate;
+  late String requestDateShamsi;
+  late String requestDateShamsiTime;
+  late double score;
+  late double credit;
+  late bool isSend;
+  DateTime? sendDate;
+  late String sendDateShamsi;
+  late String sendDateShamsiTime;
+  late String accountNumber;
+  late String transactionNumber;
+  DateTime? payOffDate;
+  String? payOffDateShamsi;
+  late String price;
+  late String exportNumber;
+  DateTime? exportDate;
+  late String exportDateShamsi;
+  late Gift gift;
 
   UserRequestedGift();
 
@@ -53,7 +53,7 @@ class UserRequestedGift{
   }
 
   List<UserRequestedGift> getListFromMap(List data){
-    List<UserRequestedGift> allRequestedUser=new List<UserRequestedGift>();
+    List<UserRequestedGift> allRequestedUser=[];
     allRequestedUser=data.map((shop) => UserRequestedGift.fromMap(shop)).toList();
     return allRequestedUser;
   }

@@ -1,9 +1,9 @@
 class Rate{
-  num id;
-  String title;
-  num fromScore;
-  num toScore;
-  num factor;
+  int? id;
+  String? title;
+  double? fromScore;
+  double? toScore;
+  double? factor;
 
 
   Rate({this.id, this.title, this.fromScore, this.toScore, this.factor});

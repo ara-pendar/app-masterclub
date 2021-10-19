@@ -1,8 +1,5 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:club_customer/Classes/gift.dart';
 import 'package:club_customer/Classes/user_requested_gift.dart';
 import 'package:club_customer/Model/gift_model.dart';
-import 'package:club_customer/UI/Gift/show_gift_detail.dart';
 import 'package:flutter/material.dart';
 
 
@@ -16,9 +13,9 @@ class _RequestedUserGiftPageState extends State<RequestedUserGiftPage> {
 
   bool onLoading=true;
   bool errorFromServer=false;
-  List<UserRequestedGift> gifts;
+  List<UserRequestedGift> gifts=[];
 
-  num count=0;
+  int count=0;
 
   @override
   void initState() {
@@ -71,7 +68,7 @@ class _RequestedUserGiftPageState extends State<RequestedUserGiftPage> {
                           children: [
                             Icon(Icons.card_giftcard,color: Colors.red,),
                             SizedBox(width: 20,),
-                            Expanded(child: Text(gifts[index].gift.title,style: TextStyle(fontSize: 18),)),
+                            Expanded(child: Text(gifts[index].gift.title!,style: TextStyle(fontSize: 18),)),
                           ],
                         ),
                       ),
@@ -112,7 +109,7 @@ class _RequestedUserGiftPageState extends State<RequestedUserGiftPage> {
                           child: Row(
                             children: [
                               Expanded(child: Text("تاریخ واریز")),
-                              Expanded(child: Text(gifts[index].payOffDateShamsi)),
+                              Expanded(child: Text(gifts[index].payOffDateShamsi!)),
                             ],
                           ),
                         ),

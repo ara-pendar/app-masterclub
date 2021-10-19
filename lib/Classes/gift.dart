@@ -1,16 +1,16 @@
 import 'package:club_customer/Classes/rate.dart';
 
 class Gift{
-  num id;
-  String title;
-  num rateId;
-  String description;
-  num score;
-  Rate rate;
-  num credit;
-  bool isCash;
-  bool isActive;
-  String iconUrl;
+  late int id;
+  String? title;
+  late int rateId;
+  late String description;
+  late double score;
+  late Rate rate;
+  late double credit;
+  late bool isCash;
+  late bool isActive;
+  late String iconUrl;
 
   Gift();
 
@@ -32,7 +32,7 @@ class Gift{
   }
 
   List<Gift> getAllGifts(List gift){
-    List<Gift> allGifts=new List<Gift>();
+    List<Gift> allGifts=[];
     allGifts=gift.map((shop) => Gift.fromServer(shop)).toList();
     return allGifts;
   }

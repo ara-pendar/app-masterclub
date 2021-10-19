@@ -9,8 +9,8 @@ class QrCodePage extends StatefulWidget {
 
 class _QrCodePageState extends State<QrCodePage> {
   final GlobalKey qrKey = GlobalKey(debugLabel: 'QR');
-  Barcode result;
-  QRViewController controller;
+  Barcode? result;
+  late QRViewController controller;
 
   @override
   void reassemble() {
@@ -66,7 +66,7 @@ class _QrCodePageState extends State<QrCodePage> {
 
   @override
   void dispose() {
-    controller?.dispose();
+    controller.dispose();
     super.dispose();
   }
 

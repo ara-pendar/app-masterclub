@@ -1,13 +1,13 @@
 class Lottery{
-  num id;
-  String title;
-  num score;
-  num credit;
-  String description;
-  String appDescription;
-  num maxWinner;
-  String fromDateShamsi;
-  String toDateShamsi;
+  late int id;
+  late String title;
+  late double score;
+  late double credit;
+  late String description;
+  late String appDescription;
+  late double maxWinner;
+  late String fromDateShamsi;
+  late String toDateShamsi;
 
 
   Lottery();

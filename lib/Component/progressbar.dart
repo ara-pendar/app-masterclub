@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 class Progressbar {
   final BuildContext context;
   final canCloseDialog;
-  bool isOpen;
-  Progressbar({@required this.context,this.canCloseDialog=false});
+  bool isOpen=false;
+  Progressbar({required this.context,this.canCloseDialog=false});
 
   onLoading() {
     isOpen=true;

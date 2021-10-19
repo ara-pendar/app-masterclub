@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "602165975362",
+    "project_id": "club-7a379",
+    "storage_bucket": "club-7a379.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:602165975362:android:490f4f904eb6a3b1d690db",
+        "android_client_info": {
+          "package_name": "ir.club_customer"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "602165975362-te59ncqtv91a1gbpbjbpil9dfrv429j6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDBHzb5OdXyNj5NvXLVhAOvKtrqW0mLT2o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "602165975362-te59ncqtv91a1gbpbjbpil9dfrv429j6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

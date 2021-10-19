@@ -14,10 +14,10 @@ class _LotteryPageState extends State<LotteryPage> {
 
   bool onLoading=true;
   bool errorFromServer=false;
-  Map<TypeOfLottery,List<Lottery>> response;
+  Map<TypeOfLottery,List<Lottery>> response={};
   //List<Gift> gifts;
 
-  num count=0;
+  int count=0;
 
   @override
   void initState() {
@@ -69,9 +69,9 @@ class _LotteryPageState extends State<LotteryPage> {
 
 class _StickyHeaderList extends StatelessWidget {
   const _StickyHeaderList({
-    Key key,
-    this.lotteries,
-    this.typeOfLottery
+    Key? key,
+    required this.lotteries,
+    required this.typeOfLottery
   }) : super(key: key);
 
   final List<Lottery> lotteries;
@@ -104,8 +104,8 @@ class _StickyHeaderList extends StatelessWidget {
 
 class Header extends StatelessWidget {
   const Header({
-    Key key,
-    this.title,
+    Key? key,
+    required this.title,
     this.color = Colors.lightBlue,
   }) : super(key: key);
 

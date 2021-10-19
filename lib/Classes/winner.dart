@@ -1,6 +1,6 @@
 class Winner{
-  String name;
-  String family;
+  String? name;
+  String? family;
 
   Winner();
 
