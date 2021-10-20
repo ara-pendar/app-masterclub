@@ -8,13 +8,14 @@ import 'package:club_customer/ServerConnection/dio_connection.dart';
 import 'package:club_customer/UI/MainPage/main_page.dart';
 import 'package:club_customer/UI/User/LoginAndRegister/login_page.dart';
 import 'package:connectivity/connectivity.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 
 
-class MainModel  extends ChangeNotifier {
+class MainModel extends ChangeNotifier {
 
   bool errorToLoad = false;
-  var db=LocalDatabase.db;
+  var db = LocalDatabase.db;
   UserBaseInfo? userBaseInfo;
   UserDb? user;
 
@@ -22,7 +23,6 @@ class MainModel  extends ChangeNotifier {
 
   startApp({required GlobalKey<
       ScaffoldState> scaffoldKey, required BuildContext context}) async {
-
     var resultConnectivity = await checkConnectivity();
     if (!resultConnectivity) {
       final snackBar = SnackBar(
@@ -56,33 +56,30 @@ class MainModel  extends ChangeNotifier {
       return;
     }
 
-    var checkUser=await db.getData(tableName: UserDb.dbTableName);
+    var checkUser = await db.getData(tableName: UserDb.dbTableName);
 /*    return Navigator.pushReplacement(
         context, MaterialPageRoute(builder: (context) => LoginPage()));*/
 
-    if(checkUser.isEmpty){
+    if (checkUser.isEmpty) {
       return Navigator.pushReplacement(
           context, MaterialPageRoute(builder: (context) => LoginPage()));
-    }else{
+    } else {
+      var result = await getUserBaseDataFromServer();
 
-      var result=await getUserBaseDataFromServer();
-
-      if(result==null){
+      if (result == null) {
         return Navigator.pushReplacement(
             context, MaterialPageRoute(builder: (context) => LoginPage()));
       }
 
-      userBaseInfo=result;
+      userBaseInfo = result;
       return Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => MainPage()));
-
     }
-
   }
 
   logout() async {
     await db.deleteData(tableName: UserDb.dbTableName);
-    user=null;
-    userBaseInfo=null;
+    user = null;
+    userBaseInfo = null;
     notifyListeners();
   }
 
@@ -95,40 +92,47 @@ class MainModel  extends ChangeNotifier {
   }
 
   setUserData() async {
-    var userDatabase=await db.getData(tableName: UserDb.dbTableName);
-    user=UserDb.mapFromDb(Map<String,dynamic>.from(userDatabase[0]));
+    var userDatabase = await db.getData(tableName: UserDb.dbTableName);
+    user = UserDb.mapFromDb(Map<String, dynamic>.from(userDatabase[0]));
     notifyListeners();
   }
 
   updateUserBaseInfo(UserBaseInfo userBaseInfo) {
-    this.userBaseInfo=userBaseInfo;
+    this.userBaseInfo = userBaseInfo;
     notifyListeners();
   }
 
   Future<UserBaseInfo?> getUserBaseDataFromServer() async {
+    var userDatabase = await db.getData(tableName: UserDb.dbTableName);
 
-    var userDatabase=await db.getData(tableName: UserDb.dbTableName);
+    user = UserDb.mapFromDb(Map<String, dynamic>.from(userDatabase[0]));
 
-    user=UserDb.mapFromDb(Map<String,dynamic>.from(userDatabase[0]));
+    String? token = await FirebaseMessaging.instance.getToken();
 
-    DioConnection request=new DioConnection();
+    Map<String, dynamic> data = {
+      "username": user?.username,
+      "password": user?.password,
+      "FirebaseToken": token
+    };
 
-    try{
-      ResponseRequest response=await request.makePostRequest(loginAddress,mapData: {"username":user?.username,"password":user?.password});
 
-      if(response.statusCode==200){
-        var mapForDb=UserDb().mapForDb(response.jsonData["User"],user?.username??"",user?.password??"",response.jsonData["Token"]);
+
+    DioConnection request = new DioConnection();
+
+    try {
+      ResponseRequest response = await request.makePostRequest(loginAddress, mapData:data);
+
+      if (response.statusCode == 200) {
+        var mapForDb = UserDb().mapForDb(response.jsonData["User"], user?.username ?? "", user?.password ?? "", response.jsonData["Token"]);
         await db.deleteData(tableName: UserDb.dbTableName);
         await db.insertData(tableName: UserDb.dbTableName, item: mapForDb);
         return UserBaseInfo.fromMap(response.jsonData["userBaseInfo"]);
       }
-    }catch(e){
-      debugPrint("error to login "+e.toString());
+    } catch (e) {
+      debugPrint("error to login " + e.toString());
     }
 
     return null;
-
-
   }
 
 }

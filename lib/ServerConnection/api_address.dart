@@ -1,6 +1,8 @@
 /*const String baseApiServerAddress="http://bornaclub.bornakombucha.ir/api/";*/
-const String baseApiServerAddress="http://10.0.2.2:1899/api/";
-const String baseImageAddress="http://10.0.2.2:1900/images/";
+//const String baseApiServerAddress="http://10.0.2.2:1899/api/";
+const String baseApiServerAddress="http://192.168.1.34:1899/api/";
+const String baseImageAddress="http://192.168.1.34:1900/images/";
+//const String baseImageAddress="http://10.0.2.2:1900/images/";
 
 
 
@@ -24,3 +26,7 @@ const validateCodeUrl="user/ValidateCodeModal";
 const getAllUserMessageListUrl="BornaClub/GetAllUserMessageList";
 const getAllEncyclopediaListUrl="BornaClub/GetAllEncyclopediaList";
 const GetIndexPictureEncyclopediaListtUrl="BornaClub/GetIndexPictureEncyclopediaList";
+const GetChargeCardOperatorUrl="Lottery/GetChargeCardOperator";
+const GetPriceChargeCardUrl="Lottery/GetPriceChargeCard";
+const GetConfirmChargeCardUrl="Lottery/GetConfirmChargeCard";
+const FinalizedChargeCardUrl="Lottery/FinalizedChargeCard";

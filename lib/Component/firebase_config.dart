@@ -55,6 +55,8 @@ class FirebaseConfig{
       }
     });
 
+    await FirebaseMessaging.instance.subscribeToTopic('all');
+
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
       print('A new onMessageOpenedApp event was published!');
    /*   Navigator.pushNamed(context, '/message',
@@ -63,9 +65,10 @@ class FirebaseConfig{
 
   }
 
-  Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-    print('it is working ${message.messageId}');
-  }
 
+}
 
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp();
+  print('Handling a background message ${message.messageId}');
 }

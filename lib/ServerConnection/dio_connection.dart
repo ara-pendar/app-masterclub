@@ -10,10 +10,7 @@ class DioConnection {
 
   int countForAuth = 0;
 
-  Future<ResponseRequest> makeGetRequest(String url,
-      {Map<String, dynamic>? mapData,
-        bool bearTokenActive = false,
-        String? token}) async {
+  Future<ResponseRequest> makeGetRequest(String url, {Map<String, dynamic>? mapData, bool bearTokenActive = false, String? token}) async {
     Map<String, String> headers = {
       'Content-Type': 'application/json',
       'Accept': 'application/json',
@@ -42,26 +39,21 @@ class DioConnection {
 
     int? statusCode = response.statusCode;
     Headers receiveHeader = response.headers;
-    Map body = response.data!=""?response.data :{};
-    ResponseRequest request = new ResponseRequest(
-        statusCode: statusCode, jsonData: body, receiveHeader: receiveHeader);
+    Map body = response.data != "" ? response.data : {};
+    ResponseRequest request = new ResponseRequest(statusCode: statusCode, jsonData: body, receiveHeader: receiveHeader);
 
     if (statusCode == 401 && countForAuth < 2) {
       String? token = await getToken();
 
       if (token != null) {
-        request = await makeGetRequest(url,
-            mapData: mapData, bearTokenActive: bearTokenActive, token: token);
+        request = await makeGetRequest(url, mapData: mapData, bearTokenActive: bearTokenActive, token: token);
       }
     }
 
     return request;
   }
 
-  Future<ResponseRequest> makePostRequest(String url,
-      {Map<String, dynamic>? mapData,
-        bool bearTokenActive = false,
-        String? token}) async {
+  Future<ResponseRequest> makePostRequest(String url, {Map<String, dynamic>? mapData, bool bearTokenActive = false, String? token}) async {
     Map<String, String> headers = {
       'Content-Type': 'application/json',
       'Accept': 'application/json',
@@ -73,11 +65,16 @@ class DioConnection {
       });
 
     BaseOptions options = new BaseOptions(
-      baseUrl: baseUrl,
-      connectTimeout: 10000,
-      receiveTimeout: 10000,
-      headers: headers,
-    );
+        baseUrl: baseUrl,
+        connectTimeout: 10000,
+        receiveTimeout: 10000,
+        headers: headers,
+        validateStatus: (int? status) {
+          if (status != null) {
+            return status < 500;
+          }
+          return true;
+        });
 
     Dio dio = new Dio(options);
 
@@ -85,15 +82,13 @@ class DioConnection {
 
     int? statusCode = response.statusCode;
     Headers receiveHeader = response.headers;
-    Map body = response.data!=""?response.data :{};
-    ResponseRequest request = new ResponseRequest(
-        statusCode: statusCode, jsonData: body, receiveHeader: receiveHeader);
+    Map body = response.data != "" ? response.data : {};
+    ResponseRequest request = new ResponseRequest(statusCode: statusCode, jsonData: body, receiveHeader: receiveHeader);
 
     if (statusCode == 401 && countForAuth < 2) {
       String? token = await getToken();
       if (token != null) {
-        request = await makePostRequest(url,
-            mapData: mapData, bearTokenActive: bearTokenActive, token: token);
+        request = await makePostRequest(url, mapData: mapData, bearTokenActive: bearTokenActive, token: token);
       }
     }
 
@@ -107,10 +102,7 @@ class DioConnection {
     var userData = await db.getData(tableName: UserDb.dbTableName);
     var user = new UserDb.mapFromDb(Map<String, dynamic>.from(userData[0]));
 
-    Map<String, dynamic> loginMap = {
-      "username": user.username,
-      "password": user.password
-    };
+    Map<String, dynamic> loginMap = {"username": user.username, "password": user.password};
 
     String urlAddress = baseUrl + loginAddress;
 
@@ -135,8 +127,7 @@ class DioConnection {
         token = response.data["Token"];
         var insertData = {"userToken": token};
 
-        await db.updateData(UserDb.dbTableName, insertData,
-            whereCondition: "userId=${user.userId}");
+        await db.updateData(UserDb.dbTableName, insertData, whereCondition: "userId=${user.userId}");
       }
     } catch (e) {
       debugPrint("error to connect to server " + e.toString());
@@ -151,10 +142,7 @@ class ResponseRequest {
   final Headers receiveHeader;
   final Map jsonData;
 
-  ResponseRequest(
-      {required this.receiveHeader,
-        @required this.statusCode,
-        required this.jsonData});
+  ResponseRequest({required this.receiveHeader, @required this.statusCode, required this.jsonData});
 
   returnResponse() => this;
 }

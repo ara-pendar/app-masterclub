@@ -1,3 +1,5 @@
+import 'package:club_customer/Classes/charge_operator.dart';
+import 'package:club_customer/Classes/charge_price.dart';
 import 'package:club_customer/Classes/lottery.dart';
 import 'package:club_customer/Classes/result_status.dart';
 import 'package:club_customer/Classes/winner.dart';
@@ -80,6 +82,95 @@ class LotteryModel extends ChangeNotifier {
 
     Fluttertoast.showToast(msg: "خطا در دریافت اطلاعات",gravity: ToastGravity.CENTER);
     return null;
+  }
+
+  Future<List<ChargeOperator>?> getChargeCardOperator() async {
+
+    DioConnection request=new DioConnection();
+
+    try{
+      ResponseRequest response=await request.makeGetRequest(GetChargeCardOperatorUrl);
+      if(response.statusCode==200)
+          return ChargeOperator().getList(List<Map<String,dynamic>>.from(response.jsonData["Operators"]));
+
+    }catch(e){
+      debugPrint("error to login "+e.toString());
+    }
+
+    Fluttertoast.showToast(msg: "خطا در دریافت اطلاعات",gravity: ToastGravity.CENTER);
+    return null;
+  }
+
+  Future<List<ChargePrice>?> getChargePriceOperator(int id) async {
+
+    DioConnection request=new DioConnection();
+
+    try{
+      ResponseRequest response=await request.makePostRequest(GetPriceChargeCardUrl,mapData: {"id":id});
+      if(response.statusCode==200)
+          return ChargePrice().getList(List<Map<String,dynamic>>.from(response.jsonData["Prices"]));
+
+    }catch(e){
+      debugPrint("error to login "+e.toString());
+    }
+
+    Fluttertoast.showToast(msg: "خطا در دریافت اطلاعات",gravity: ToastGravity.CENTER);
+    return null;
+  }
+
+  Future<String?> checkConfirmChargeCard(int currentOperator, int currentChargeAmount) async {
+
+    var userDatabase=await db.getData(tableName: UserDb.dbTableName);
+
+    var user=UserDb.mapFromDb(Map<String,dynamic>.from(userDatabase[0]));
+
+    DioConnection request=new DioConnection();
+
+    try{
+      ResponseRequest response=await request.makePostRequest(GetConfirmChargeCardUrl,
+          mapData: {"ChargeCardPrice":currentChargeAmount,"ChargeCardOperator":currentOperator},
+          bearTokenActive: true,token: user.token);
+      if(response.statusCode==200)
+        return response.jsonData["Message"];
+      if(response.statusCode==400){
+        Fluttertoast.showToast(msg: response.jsonData["Message"]);
+        return null;
+      }
+
+    }catch(e){
+      debugPrint("error to login "+e.toString());
+    }
+
+    Fluttertoast.showToast(msg: "خطا در دریافت اطلاعات",gravity: ToastGravity.CENTER);
+    return null;
+  }
+
+  Future<bool> finalizedChargeCard(int currentOperator, int currentChargeAmount) async {
+
+    var userDatabase=await db.getData(tableName: UserDb.dbTableName);
+
+    var user=UserDb.mapFromDb(Map<String,dynamic>.from(userDatabase[0]));
+
+    DioConnection request=new DioConnection();
+
+    try{
+      ResponseRequest response=await request.makePostRequest(FinalizedChargeCardUrl,
+          mapData: {"ChargeCardPrice":currentChargeAmount,"ChargeCardOperator":currentOperator}
+          ,bearTokenActive: true,token: user.token
+      );
+      if(response.statusCode==200)
+        return true;
+      if(response.statusCode==400){
+        Fluttertoast.showToast(msg: response.jsonData["Message"],toastLength:Toast.LENGTH_LONG);
+        return false;
+      }
+
+    }catch(e){
+      debugPrint("error to login "+e.toString());
+    }
+
+    Fluttertoast.showToast(msg: "خطا در دریافت اطلاعات",gravity: ToastGravity.CENTER);
+    return false;
   }
 
 

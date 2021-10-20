@@ -13,6 +13,7 @@ import 'package:club_customer/Database/LocalDatabase.dart';
 import 'package:club_customer/ServerConnection/api_address.dart';
 import 'package:club_customer/ServerConnection/dio_connection.dart';
 import 'package:club_customer/UI/HistoryUserScore/history_user_score_page.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:club_customer/Classes/state_shoptype.dart' as StateShopBank;
@@ -23,9 +24,17 @@ class UserModel{
 
   Future<UserBaseInfo?> login({required String username,required String password}) async {
 
+    String? token = await FirebaseMessaging.instance.getToken();
+
+    Map<String, dynamic> data = {
+      "username": username,
+      "password": password,
+      "FirebaseToken": token
+    };
+
     DioConnection request=new DioConnection();
     try{
-      ResponseRequest response=await request.makePostRequest(loginAddress,mapData: {"username":username,"password":password});
+      ResponseRequest response=await request.makePostRequest(loginAddress,mapData: data);
       if(response.statusCode==200){
         var mapForDb=UserDb().mapForDb(response.jsonData["User"],username,password,response.jsonData["Token"]);
         await db.deleteData(tableName: UserDb.dbTableName);
