@@ -7,7 +7,7 @@ import 'package:club_customer/Classes/history_user_score.dart';
 import 'package:club_customer/Classes/result_status.dart';
 import 'package:club_customer/Classes/state_shoptype.dart';
 import 'package:club_customer/Classes/user_base_info.dart';
-import 'package:club_customer/Classes/user_message.dart';
+import 'package:club_customer/Classes/user_message.dart' as UserMessage;
 import 'package:club_customer/Database/Classes/user_db.dart';
 import 'package:club_customer/Database/LocalDatabase.dart';
 import 'package:club_customer/ServerConnection/api_address.dart';
@@ -15,6 +15,8 @@ import 'package:club_customer/ServerConnection/dio_connection.dart';
 import 'package:club_customer/UI/HistoryUserScore/history_user_score_page.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:club_customer/Classes/state_shoptype.dart' as StateShopBank;
 
@@ -39,6 +41,7 @@ class UserModel{
         var mapForDb=UserDb().mapForDb(response.jsonData["User"],username,password,response.jsonData["Token"]);
         await db.deleteData(tableName: UserDb.dbTableName);
         await db.insertData(tableName: UserDb.dbTableName, item: mapForDb);
+        await checkFirebaseListener();
         return UserBaseInfo.fromMap(response.jsonData["userBaseInfo"]);
       }else if(response.statusCode==400){
         Fluttertoast.showToast(msg: "نام کاربری یا کلمه عبور صحیح نمی باشد", gravity: ToastGravity.CENTER);
@@ -50,6 +53,41 @@ class UserModel{
 
     return null;
 
+  }
+
+
+  checkFirebaseListener() async {
+
+    AndroidNotificationChannel channel = const AndroidNotificationChannel(
+      'club_notification_id_pendar', // id
+      'High Importance Notifications', // title
+      importance: Importance.high,
+    );
+
+    FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+
+    await flutterLocalNotificationsPlugin
+        .resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>()
+        ?.createNotificationChannel(channel);
+
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      RemoteNotification? notification = message.notification;
+      AndroidNotification? android = message.notification?.android;
+      if (notification != null && android != null && !kIsWeb) {
+        flutterLocalNotificationsPlugin.show(
+            notification.hashCode,
+            notification.title,
+            notification.body,
+            NotificationDetails(
+              android: AndroidNotificationDetails(
+                channel.id,
+                channel.name,
+                icon: 'launch_background',
+              ),
+            ));
+      }
+    });
   }
 
   Future<List<AllRate>?> getAllRating () async {
@@ -274,7 +312,7 @@ class UserModel{
 
   }
 
-  Future<List<Message>?> getUserMessage() async {
+  Future<List<UserMessage.Message>?> getUserMessage() async {
     var userDatabase=await db.getData(tableName: UserDb.dbTableName);
     var user=UserDb.mapFromDb(Map<String,dynamic>.from(userDatabase[0]));
 
@@ -283,7 +321,7 @@ class UserModel{
     try{
       ResponseRequest response=await request.makeGetRequest(getAllUserMessageListUrl,bearTokenActive: true,token: user.token);
       if(response.statusCode==200){
-       return Message().getList(List<Map<String,dynamic>>.from(response.jsonData["Messages"]));
+       return UserMessage.Message().getList(List<Map<String,dynamic>>.from(response.jsonData["Messages"]));
       }
     }catch(e){
       debugPrint("error to login "+e.toString());

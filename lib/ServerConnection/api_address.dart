@@ -1,7 +1,7 @@
 /*const String baseApiServerAddress="http://bornaclub.bornakombucha.ir/api/";*/
 //const String baseApiServerAddress="http://10.0.2.2:1899/api/";
-const String baseApiServerAddress="http://192.168.1.34:1899/api/";
-const String baseImageAddress="http://192.168.1.34:1900/images/";
+const String baseApiServerAddress="http://club.master-autopart.ir/api/";
+const String baseImageAddress="http://adminclub.master-autopart.ir:83/images/";
 //const String baseImageAddress="http://10.0.2.2:1900/images/";
 
 
