@@ -90,7 +90,7 @@ class _RegisterPageState extends State<RegisterPage> {
           key:_keyForm ,
           child: Stack(
             children: [
-              Container(height: !doesValidationError ? 1400 :1600,),
+              Container(height: !doesValidationError ? 1400 :1650,),
               Container(
                 height: 330,
                 decoration: BoxDecoration(
@@ -334,10 +334,10 @@ class _RegisterPageState extends State<RegisterPage> {
                                 child: TextFormField(
                                   keyboardType: TextInputType.number,
                                   validator: (value){
-                                    if(value==null || value.isEmpty)
-                                      return "لطفا کدپستی خود را وارد نمایید";
+                                    /*if(value==null || value.isEmpty)
+                                      return "لطفا کدپستی خود را وارد نمایید";*/
 
-                                    if(value.length!=10)
+                                    if(value!=null && value!="" && value.length!=10)
                                       return "کدپستی 10 رقمی هست";
 
                                     return null;
@@ -463,11 +463,6 @@ class _RegisterPageState extends State<RegisterPage> {
                                 data:Theme.of(context).copyWith(accentColor: Colors.white),
                                 child: TextFormField(
                                   keyboardType: TextInputType.number,
-                                  validator: (value){
-                                    if(value==null || value.isEmpty)
-                                      return "لطفا شماره حساب خود را وارد نمایید";
-                                    return null;
-                                  },
                                   onChanged: (value){
                                     bankAccountNumber=value;
                                   },
@@ -490,6 +485,11 @@ class _RegisterPageState extends State<RegisterPage> {
                               child: Theme(
                                 data:Theme.of(context).copyWith(accentColor: Colors.white),
                                 child: TextFormField(
+                                  validator: (value){
+                                    if(value==null || value.isEmpty)
+                                      return "لطفا شماره کارت خود را وارد نمایید";
+                                    return null;
+                                  },
                                   keyboardType: TextInputType.number,
                                   onChanged: (value){
                                     cardBank=value;
@@ -505,6 +505,24 @@ class _RegisterPageState extends State<RegisterPage> {
                                       labelText: "شماره کارت" ,
                                       labelStyle: new TextStyle(color: Colors.grey),
                                       fillColor: Colors.transparent),
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(top:4,right: 8,left: 8),
+                              child: Container(
+                                decoration: BoxDecoration(
+                                    color: Colors.amber,
+                                  borderRadius: BorderRadius.all(Radius.circular(8))
+                                ),
+                                height: 50,
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Row(
+                                    children: [
+                                      Expanded(child: Text("شماره کارت باید به نام خود مشتری باشد")),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),

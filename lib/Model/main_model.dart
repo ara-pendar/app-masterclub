@@ -123,7 +123,7 @@ class MainModel extends ChangeNotifier {
       ResponseRequest response = await request.makePostRequest(loginAddress, mapData:data);
 
       if (response.statusCode == 200) {
-        var mapForDb = UserDb().mapForDb(response.jsonData["User"], user?.username ?? "", user?.password ?? "", response.jsonData["Token"]);
+        var mapForDb = UserDb().mapForDbFromServer(response.jsonData["User"], user?.username ?? "", user?.password ?? "", response.jsonData["Token"]);
         await db.deleteData(tableName: UserDb.dbTableName);
         await db.insertData(tableName: UserDb.dbTableName, item: mapForDb);
         return UserBaseInfo.fromMap(response.jsonData["userBaseInfo"]);

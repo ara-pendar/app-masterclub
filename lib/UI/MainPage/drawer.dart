@@ -6,6 +6,7 @@ import 'package:club_customer/UI/Gift/gift_landing_page.dart';
 import 'package:club_customer/UI/Lottery/lottery_page.dart';
 import 'package:club_customer/UI/Message/message_list.dart';
 import 'package:club_customer/UI/NewCard/new_card_page.dart';
+import 'package:club_customer/UI/User/LoginAndRegister/change_password.dart';
 import 'package:club_customer/UI/User/LoginAndRegister/edit_profile_page.dart';
 import 'package:club_customer/UI/User/LoginAndRegister/login_page.dart';
 import 'package:club_customer/UI/UserRating/user_rating_page.dart';
@@ -152,18 +153,23 @@ class DrawerWidget extends StatelessWidget {
                 ),
               ),
             ),
-/*            Padding(
-              padding: const EdgeInsets.only(top: 16),
-              child: ListTile(
-                leading: Icon(Icons.help,color: Colors.purple,),
-                title: Text("راهنما",style: TextStyle(fontSize: 18),),
-              ),
-            ),*/
             Padding(
               padding: const EdgeInsets.only(top: 16),
               child: ListTile(
                 leading: Icon(Icons.send,color: Color(0xff5F5E5E),),
                 title: Text("ارتباط با ما",style: TextStyle(fontSize: 18),),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: GestureDetector(
+                onTap: (){
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => ChangePasswordPage()));
+                },
+                child: ListTile(
+                  leading: Icon(Icons.password,color: Colors.purple,),
+                  title: Text("تغییر رمز عبور",style: TextStyle(fontSize: 18),),
+                ),
               ),
             ),
             Padding(

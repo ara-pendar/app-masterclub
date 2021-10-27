@@ -1,4 +1,5 @@
 import 'package:club_customer/Model/main_model.dart';
+import 'package:club_customer/StaticValue/base_data_for_app.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -57,6 +58,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
                                           )
                                       ),
                                     ),
+                                    Text("ورژن: "+currentDatabaseVersion.toString(),style: TextStyle(fontSize: 18),)
                                     /*                   Center(
                                       child: Text("باشگاه مشتریان بیمه کارآفرین",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18),),
                                     )*/

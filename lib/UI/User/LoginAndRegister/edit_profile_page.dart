@@ -51,7 +51,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
     widget.stateShopType.shopType.forEach((shopType) {
       shopTypeList.add(
-          DropdownMenuItem(value: shopType.value,child:Text(shopType.text!),)
+          DropdownMenuItem(value: shopType.id,child:Text(shopType.title!),)
       );
     });
 
@@ -71,7 +71,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
   getUserData() async {
     var userDatabase=await db.getData(tableName: UserDb.dbTableName);
     userDb=UserDb.mapFromDb( Map<String,dynamic>.from(userDatabase[0]));
-    firstName=userDb.userFirstName!;lastName=userDb.userFamily!;nationalCode=userDb.userNationalCode!;branchName=userDb.userBranchName!;mobile=userDb.userMobile!;
+    firstName=userDb.userFirstName!;lastName=userDb.userFamily!;nationalCode=userDb.userNationalCode!;
+    branchName=userDb.userBranchName!;mobile=userDb.userMobile!;
     setState(() {
       readyForView=true;
     });

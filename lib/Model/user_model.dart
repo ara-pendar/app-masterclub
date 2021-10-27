@@ -38,7 +38,7 @@ class UserModel{
     try{
       ResponseRequest response=await request.makePostRequest(loginAddress,mapData: data);
       if(response.statusCode==200){
-        var mapForDb=UserDb().mapForDb(response.jsonData["User"],username,password,response.jsonData["Token"]);
+        var mapForDb=UserDb().mapForDbFromServer(response.jsonData["User"],username,password,response.jsonData["Token"]);
         await db.deleteData(tableName: UserDb.dbTableName);
         await db.insertData(tableName: UserDb.dbTableName, item: mapForDb);
         await checkFirebaseListener();
@@ -151,7 +151,6 @@ class UserModel{
       "Mobile":userDb.userMobile,
       "NationalCode":userDb.userNationalCode,
       "BranchName":userDb.userBranchName,
-      "Mobile":userDb.userMobile,
       "CityId":userDb.userCityId,
       "storeTypeId":userDb.storeTypeId,
       "MobileTempCode":userDb.code,
@@ -289,6 +288,28 @@ class UserModel{
 
   }
 
+  Future<bool> forgetPassword({required String mobile,required String nationalCode}) async {
+
+    DioConnection request=new DioConnection();
+
+    try{
+      ResponseRequest response=await request.makePostRequest(ForgetPasswordUrl, mapData: {"Mobile":mobile,"NationalNo":nationalCode});
+      if(response.statusCode==200){
+        Fluttertoast.showToast(msg: response.jsonData["Message"],gravity: ToastGravity.CENTER);
+        return true;
+      }else if(response.statusCode==400){
+        Fluttertoast.showToast(msg: response.jsonData["Message"],gravity: ToastGravity.CENTER);
+        return false;
+      }
+    }catch(e){
+      debugPrint("error to login "+e.toString());
+    }
+
+    Fluttertoast.showToast(msg: "خطا در دریافت اطلاعات",gravity: ToastGravity.CENTER);
+    return false;
+
+  }
+
   Future<StateShopBankType?> validateCode({required String mobile,required String code}) async {
 
     DioConnection request=new DioConnection();
@@ -368,7 +389,35 @@ class UserModel{
 
   }
 
+  Future<bool> changePassword({required String oldPassword,required String newPassword}) async {
 
+    var userDatabase=await db.getData(tableName: UserDb.dbTableName);
+    var user=UserDb.mapFromDb(Map<String,dynamic>.from(userDatabase[0]));
+
+    DioConnection request=new DioConnection();
+
+    try{
+      ResponseRequest response=await request.makePostRequest(ChangePasswordUrl, mapData: {"UserName":user.username,
+        "OldPassword":oldPassword,"Password":newPassword});
+      if(response.statusCode==200){
+        user.password=newPassword;
+        var mapForDbFromServer=UserDb().mapForDb(user);
+        await db.deleteData(tableName: UserDb.dbTableName);
+        await db.insertData(tableName: UserDb.dbTableName, item: mapForDbFromServer);
+
+        Fluttertoast.showToast(msg: "رمز با موفقیت تغییر یافت",gravity: ToastGravity.CENTER);
+        return true;
+      }else if(response.statusCode==400){
+        Fluttertoast.showToast(msg: response.jsonData["Message"],gravity: ToastGravity.CENTER);
+        return false;
+      }
+    }catch(e){
+      debugPrint("error to login "+e.toString());
+    }
+
+    Fluttertoast.showToast(msg: "خطا در دریافت اطلاعات",gravity: ToastGravity.CENTER);
+    return false;
+  }
 
 }
 

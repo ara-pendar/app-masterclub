@@ -14,7 +14,7 @@
     <application
         tools:replace="android:icon"
         android:name="io.flutter.app.FlutterApplication"
-        android:label="مستر کلاب"
+        android:label="استادکار"
         android:icon="@mipmap/launcher_icon">
         <activity
             android:name=".MainActivity"

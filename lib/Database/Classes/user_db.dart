@@ -73,7 +73,8 @@ class UserDb{
     this.token=userData["userToken"];
   }
 
-  Map<String,dynamic> mapForDb(Map<String,dynamic> userData,String username,String password,String token)
+
+  Map<String,dynamic> mapForDbFromServer(Map<String,dynamic> userData,String username,String password,String token)
   =>{
     "userId":userData["Id"],
     "userName":username,
@@ -91,5 +92,26 @@ class UserDb{
     "userStateName":userData["StateName"],
     "userMobile":userData["Mobile"],
   };
+
+
+  Map<String,dynamic> mapForDb(UserDb user)
+  =>{
+    "userId":user.userId,
+    "userName":user.username,
+    "userPassword":user.password,
+    "userToken":user.token,
+    "userFirstName":user.userFirstName,
+    "userFamily":user.userFamily,
+    "userNationalCode":user.userNationalCode,
+    "userBranchName":user.userBranchAddress,
+    "userCodeMedicalCouncil":user.userCodeMedicalCouncil,
+    "userBranchAddress":user.userBranchAddress,
+    "userCityId":user.userCityId,
+    "userCityName":user.userCityName,
+    "userStateId":user.userStateId,
+    "userStateName":user.userStateName,
+    "userMobile":user.userMobile,
+  };
+
 
 }

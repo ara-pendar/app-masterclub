@@ -1,8 +1,9 @@
 /*const String baseApiServerAddress="http://bornaclub.bornakombucha.ir/api/";*/
-//const String baseApiServerAddress="http://10.0.2.2:1899/api/";
-const String baseApiServerAddress="http://club.master-autopart.ir/api/";
-const String baseImageAddress="http://adminclub.master-autopart.ir:83/images/";
-//const String baseImageAddress="http://10.0.2.2:1900/images/";
+
+//const String baseApiServerAddress="http://club.master-autopart.ir/api/";
+//const String baseImageAddress="http://adminclub.master-autopart.ir:83/images/";
+const String baseApiServerAddress="http://10.0.2.2:1899/api/";
+const String baseImageAddress="http://10.0.2.2:1900/images/";
 
 
 
@@ -30,3 +31,5 @@ const GetChargeCardOperatorUrl="Lottery/GetChargeCardOperator";
 const GetPriceChargeCardUrl="Lottery/GetPriceChargeCard";
 const GetConfirmChargeCardUrl="Lottery/GetConfirmChargeCard";
 const FinalizedChargeCardUrl="Lottery/FinalizedChargeCard";
+const ForgetPasswordUrl="user/ForgetPassword";
+const ChangePasswordUrl="user/ChangePassword";

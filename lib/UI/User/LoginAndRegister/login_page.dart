@@ -3,6 +3,7 @@ import 'package:club_customer/Model/main_model.dart';
 import 'package:club_customer/Model/user_model.dart';
 import 'package:club_customer/UI/MainLayout/main_layout.dart';
 import 'package:club_customer/UI/User/LoginAndRegister/check_phone.dart';
+import 'package:club_customer/UI/User/LoginAndRegister/forget_password.dart';
 import 'package:club_customer/UI/User/LoginAndRegister/register_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -28,7 +29,7 @@ class _LoginPageState extends State<LoginPage> {
           key:_keyForm ,
           child: Stack(
             children: [
-              Container(height: 700,),
+              Container(height: 750,),
               Container(
                 height: 330,
                 decoration: BoxDecoration(
@@ -162,14 +163,18 @@ class _LoginPageState extends State<LoginPage> {
                                 ],
                               ),
                             ),
-                            /*Padding(
+                            Padding(
                               padding: const EdgeInsets.only(top: 32,right: 8,left: 8),
                               child:Column(
                                 children: [
-                                  Center(child: Text("رمز خود را فراموش کردم",style: TextStyle(color: Color(0xff4d5bb6)),))
+                                  Center(child: GestureDetector(
+                                      onTap: (){
+                                        Navigator.push(context, MaterialPageRoute(builder: (context)=>ForgetPasswordPage()));
+                                      },
+                                      child: Text("رمز خود را فراموش کردم",style: TextStyle(color: Color(0xff4d5bb6)),)))
                                 ],
                               ),
-                            ),*/
+                            ),
                             Padding(
                               padding: const EdgeInsets.only(top: 36,right: 8,left: 8),
                               child:Align(
