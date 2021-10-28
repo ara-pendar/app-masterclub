@@ -47,7 +47,8 @@ class _HistoryUserScorePageState extends State<HistoryUserScorePage> {
         title: Text("سوابق امتیازات",style: TextStyle(fontFamily: "Yekan"),),
         centerTitle: true,
       ),
-      body:onLoading ? Center(child: CircularProgressIndicator()) : errorFromServer ? Center(child: Text("خطا در دریافت اطلاعات"),)  :
+      body:onLoading ? Center(child: CircularProgressIndicator()) : errorFromServer ? Center(child: Text("خطا در دریافت اطلاعات"),)
+          :  historyUserScores.length==0 ?  Center(child: Text("جایزه ای تعریف نشده"),):
       Padding(
         padding: const EdgeInsets.all(8.0),
         child: ListView.builder(

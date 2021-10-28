@@ -64,7 +64,7 @@ class _SelectGiftPageState extends State<SelectGiftPage> {
                 child: Card(
                   child: ListTile(
                     leading: CachedNetworkImage(
-                      imageUrl:gifts[index].iconUrl,
+                      imageUrl:gifts[index].iconUrl!,
                       placeholder: (context, url) => CircularProgressIndicator(),
                       errorWidget:(context, url, error) => Image.asset("assets/images/gift_icon.png"),
                     ),

@@ -50,7 +50,8 @@ class _AllGiftsPageState extends State<AllGiftsPage> {
         centerTitle: true,
       ),
       body:
-      onLoading ? Center(child: CircularProgressIndicator()) : errorFromServer ? Center(child: Text("خطا در دریافت اطلاعات"),) : gifts.length==0 ?  Center(child: Text("جایزه ای تعریف نشده"),):
+      onLoading ? Center(child: CircularProgressIndicator()) : errorFromServer ? Center(child: Text("خطا در دریافت اطلاعات"),)
+          : gifts.length==0 ?  Center(child: Text("جایزه ای تعریف نشده"),):
       ListView.builder(
           itemCount: gifts.length,
           itemBuilder:(context,index){

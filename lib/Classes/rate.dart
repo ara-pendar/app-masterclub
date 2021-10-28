@@ -8,6 +8,7 @@ class Rate{
 
   Rate({this.id, this.title, this.fromScore, this.toScore, this.factor});
 
-  Rate fromMap(Map rate)=>Rate(id: rate["Id"],title: rate["Title"],fromScore: rate["ToScore"],factor: rate["Factor"]);
+  Rate fromMap(Map rate)=>Rate(id: rate["Id"],title: rate["Title"],fromScore: double.parse(rate["ToScore"].toString())
+      ,factor: double.parse(rate["Factor"].toString()));
 
 }

@@ -10,7 +10,7 @@ class Gift{
   late double credit;
   late bool isCash;
   late bool isActive;
-  late String iconUrl;
+  String? iconUrl;
 
   Gift();
 
@@ -19,8 +19,8 @@ class Gift{
     this.title=state["Title"];
     this.rateId=state["RateId"];
     this.description=state["Description"];
-    this.score=state["Score"];
-    this.credit=state["Credit"];
+    this.score=double.parse(state["Score"].toString());
+    this.credit=double.parse(state["Credit"].toString());
     this.isCash=state["IsCash"];
     this.isActive=state["IsActive"];
     this.iconUrl=state["IconUrl"];

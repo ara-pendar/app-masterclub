@@ -20,7 +20,7 @@ class _MessageListPageState extends State<MessageListPage> {
         title: Text("لیست پیامها",style: TextStyle(fontFamily: "Yekan"),),
         centerTitle: true,
       ),
-      body: ListView.separated(
+      body: widget.messages.length==0 ? Center(child: Text("پیام جدیدی وجود ندارد"),) : ListView.separated(
         itemCount: widget.messages.length ,
         itemBuilder: (BuildContext context, int index) {
           return InkWell(

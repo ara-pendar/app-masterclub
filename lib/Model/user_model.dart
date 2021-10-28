@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:club_customer/Classes/all_rate.dart';
 import 'package:club_customer/Classes/city.dart';
 import 'package:club_customer/Classes/encyclopedia.dart';
@@ -12,7 +11,6 @@ import 'package:club_customer/Database/Classes/user_db.dart';
 import 'package:club_customer/Database/LocalDatabase.dart';
 import 'package:club_customer/ServerConnection/api_address.dart';
 import 'package:club_customer/ServerConnection/dio_connection.dart';
-import 'package:club_customer/UI/HistoryUserScore/history_user_score_page.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';

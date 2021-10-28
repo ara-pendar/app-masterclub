@@ -153,13 +153,13 @@ class DrawerWidget extends StatelessWidget {
                 ),
               ),
             ),
-            Padding(
+           /* Padding(
               padding: const EdgeInsets.only(top: 16),
               child: ListTile(
                 leading: Icon(Icons.send,color: Color(0xff5F5E5E),),
                 title: Text("ارتباط با ما",style: TextStyle(fontSize: 18),),
               ),
-            ),
+            ),*/
             Padding(
               padding: const EdgeInsets.only(top: 16),
               child: GestureDetector(
