@@ -115,8 +115,6 @@ class MainModel extends ChangeNotifier {
       "FirebaseToken": token
     };
 
-
-
     DioConnection request = new DioConnection();
 
     try {

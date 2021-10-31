@@ -171,7 +171,8 @@ class _NewCardPageState extends State<NewCardPage> {
                             if(_keyForm.currentState!.validate()){
                                Progressbar progressbar=new Progressbar(context:context );
                               progressbar.onLoading();
-                              var result=await UserModel().addNewCard(sellerName: nameSeller, code: code, hasBuyDirectly: shopStatus==ShopStatus.FromAgent ? true : false);
+                              var result=await UserModel().addNewCard(context: context,sellerName: nameSeller, code: code,
+                                  hasBuyDirectly: shopStatus==ShopStatus.FromAgent ? true : false);
                               progressbar.dismiss();
                               if(result!=null){
                                 showAlertForResult(result);

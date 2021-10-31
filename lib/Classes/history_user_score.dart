@@ -8,10 +8,10 @@ class HistoryUserScore{
   HistoryUserScore();
 
   HistoryUserScore.fromMap(Map data){
-    this.title=data["Title"];
+    this.title=data ["Title"];
     this.date=data["Date"];
     this.dateShamsi=data["DateShamsi"];
-    this.score=data["Score"];
+    this.score=double.parse(data["Score"].toString());
     this.scoreLogType=data["ScoreLogType"];
   }
 

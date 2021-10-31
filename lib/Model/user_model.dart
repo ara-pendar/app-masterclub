@@ -17,6 +17,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:club_customer/Classes/state_shoptype.dart' as StateShopBank;
+import 'package:provider/provider.dart';
+
+import 'main_model.dart';
 
 class UserModel{
 
@@ -213,7 +216,8 @@ class UserModel{
     return false;
   }
 
-  Future<ResultStatus?> addNewCard({required String sellerName,required String code,required bool hasBuyDirectly}) async {
+  Future<ResultStatus?> addNewCard({required BuildContext context,
+    required String sellerName,required String code,required bool hasBuyDirectly}) async {
     var userDatabase=await db.getData(tableName: UserDb.dbTableName);
 
     var user=UserDb.mapFromDb(Map<String,dynamic>.from(userDatabase[0]));
@@ -229,7 +233,16 @@ class UserModel{
         Map data=response.jsonData["ResultStatus"];
         resultStatus.title=data["Title"];
         resultStatus.isSucceed=data["IsSuccessed"];
-        resultStatus.message=data["Message"];
+        resultStatus.message=data["Message"].toString().toLowerCase().replaceAll("<br/>", "");
+
+        var userBaseInfo=Provider.of<MainModel>(context,listen: false).userBaseInfo;
+
+        userBaseInfo!.rate=response.jsonData["Rate"];
+        userBaseInfo.totalRegisteredCard=response.jsonData["Total"];
+        userBaseInfo.scoreTotal=response.jsonData["ScoreAll"];
+        userBaseInfo.score=response.jsonData["Score"];
+
+        Provider.of<MainModel>(context,listen: false).updateUserBaseInfo(userBaseInfo);
 
         return resultStatus;
 

@@ -47,7 +47,7 @@ class _MainPageState extends State<MainPage>{
   @override
   Widget build(BuildContext context) {
 
-    var userBaseInfo=Provider.of<MainModel>(context,listen: false).userBaseInfo;
+    var userBaseInfo=Provider.of<MainModel>(context).userBaseInfo;
 
     return Scaffold(
       key: _scaffoldKey,
