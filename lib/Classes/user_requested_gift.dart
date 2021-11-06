@@ -14,7 +14,7 @@ class UserRequestedGift{
   DateTime? sendDate;
   late String sendDateShamsi;
   late String sendDateShamsiTime;
-  late String accountNumber;
+  String? accountNumber;
   late String transactionNumber;
   DateTime? payOffDate;
   String? payOffDateShamsi;
@@ -33,8 +33,8 @@ class UserRequestedGift{
     this.requestDate=userRequestedGift["RequestDate"]!=null ? DateTime.parse(userRequestedGift["RequestDate"]): null;
     this.requestDateShamsi=userRequestedGift["RequestDateShamsi"]!=null?userRequestedGift["RequestDateShamsi"]:"-";
     this.requestDateShamsiTime=userRequestedGift["RequestDateShamsiTime"];
-    this.score=userRequestedGift["Score"];
-    this.credit=userRequestedGift["Credit"];
+    this.score=double.parse(userRequestedGift["Score"].toString());
+    this.credit=double.parse(userRequestedGift["Credit"].toString());
     this.isSend=userRequestedGift["IsSend"];
     this.sendDate=userRequestedGift["SendDate"]!=null ? DateTime.parse(userRequestedGift["SendDate"]): null;
     this.sendDateShamsi=userRequestedGift["SendDateShamsi"];

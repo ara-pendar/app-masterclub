@@ -3,6 +3,7 @@ import 'package:club_customer/Classes/all_rate.dart';
 import 'package:club_customer/Classes/city.dart';
 import 'package:club_customer/Classes/encyclopedia.dart';
 import 'package:club_customer/Classes/history_user_score.dart';
+import 'package:club_customer/Classes/news.dart';
 import 'package:club_customer/Classes/result_status.dart';
 import 'package:club_customer/Classes/state_shoptype.dart';
 import 'package:club_customer/Classes/user_base_info.dart';
@@ -372,6 +373,23 @@ class UserModel{
       ResponseRequest response=await request.makeGetRequest(getAllEncyclopediaListUrl);
       if(response.statusCode==200){
         return Encyclopedia().getList(List<Map<String,dynamic>>.from(response.jsonData["Encyclopedias"]));
+      }
+    }catch(e){
+      debugPrint("error to login "+e.toString());
+    }
+
+    Fluttertoast.showToast(msg: "خطا در دریافت اطلاعات",gravity: ToastGravity.CENTER);
+    return null;
+
+  }
+  Future<List<News>?> getNews() async {
+
+    DioConnection request=new DioConnection();
+
+    try{
+      ResponseRequest response=await request.makePostRequest(getNewsUrl);
+      if(response.statusCode==200){
+        return News().getList(List<Map<String,dynamic>>.from(response.jsonData["News"]));
       }
     }catch(e){
       debugPrint("error to login "+e.toString());

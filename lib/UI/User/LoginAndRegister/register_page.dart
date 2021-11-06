@@ -6,7 +6,7 @@ import 'package:club_customer/Model/user_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-
+import 'package:persian/persian.dart';
 
 class RegisterPage extends StatefulWidget {
   final StateShopBankType stateShopType;
@@ -208,7 +208,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                         borderSide:  BorderSide(color: Colors.white),
                                       ),
                                       filled: true,
-                                      labelText: "کدملی(نام کاربری)" ,
+                                      labelText: "کدملی" ,
                                       labelStyle: new TextStyle(color: Colors.grey),
                                       fillColor: Colors.transparent),
                                 ),
@@ -548,9 +548,9 @@ class _RegisterPageState extends State<RegisterPage> {
                                             var user=UserDb.signUp(
                                               userFirstName:firstName,
                                               userFamily: lastName,
-                                              userNationalCode: nationalCode,
+                                              userNationalCode: nationalCode!.withEnglishNumbers(),
                                               userBranchName: branchName,
-                                              userMobile: widget.mobile,
+                                              userMobile: widget.mobile.withEnglishNumbers(),
                                               userCityId: _currentCity,
                                               storeTypeId: _currentShopType,
                                               bankTypeId:_currentBankType,
@@ -558,7 +558,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                               cardNumber: cardBank,
                                               accountNumber: bankAccountNumber,
                                               postalCode: postalCode,
-                                              code: widget.code
+                                              code: widget.code.withEnglishNumbers()
                                             );
 
                                             Progressbar progressbar=new Progressbar(context: context);
@@ -582,14 +582,6 @@ class _RegisterPageState extends State<RegisterPage> {
                                 ],
                               ),
                             ),
-                            /*Padding(
-                              padding: const EdgeInsets.only(top: 32,right: 8,left: 8),
-                              child:Column(
-                                children: [
-                                  Center(child: Text("رمز خود را فراموش کردم",style: TextStyle(color: Color(0xff4d5bb6)),))
-                                ],
-                              ),
-                            ),*/
                           ],
                         ),
                       ),

@@ -9,7 +9,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
-
+import 'package:persian/persian.dart';
 
 class LoginPage extends StatefulWidget {
   @override
@@ -145,7 +145,8 @@ class _LoginPageState extends State<LoginPage> {
                                           if(_keyForm.currentState!.validate()){
                                             Progressbar progressbar=new Progressbar(context:context );
                                             progressbar.onLoading();
-                                            var result=await UserModel().login(username: username!,password: password!);
+                                            var result=await UserModel()
+                                                .login(username: username!.withEnglishNumbers(),password: password!.withEnglishNumbers());
                                             progressbar.dismiss();
                                             if(result!=null){
                                               Fluttertoast.showToast(msg: "ورود با موفقیت!",gravity: ToastGravity.CENTER);

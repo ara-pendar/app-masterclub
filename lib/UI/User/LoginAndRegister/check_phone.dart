@@ -1,13 +1,9 @@
 import 'package:club_customer/Component/progressbar.dart';
-import 'package:club_customer/Model/main_model.dart';
 import 'package:club_customer/Model/user_model.dart';
-import 'package:club_customer/UI/MainLayout/main_layout.dart';
 import 'package:club_customer/UI/User/LoginAndRegister/check_code.dart';
-import 'package:club_customer/UI/User/LoginAndRegister/register_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
-import 'package:provider/provider.dart';
+import 'package:persian/persian.dart';
 
 
 class CheckPhonePage extends StatefulWidget {
@@ -111,10 +107,10 @@ class _CheckPhonePageState extends State<CheckPhonePage> {
                                           if(_keyForm.currentState!.validate()){
                                             Progressbar progressbar=new Progressbar(context:context );
                                             progressbar.onLoading();
-                                            var result=await UserModel().validateMobile(mobile:phone);
+                                            var result=await UserModel().validateMobile(mobile:phone.withEnglishNumbers());
                                             progressbar.dismiss();
                                             if(result){
-                                              Navigator.push(context, MaterialPageRoute(builder: (context)=>CheckCodePage(mobile: phone,)));
+                                              Navigator.push(context, MaterialPageRoute(builder: (context)=>CheckCodePage(mobile: phone.withEnglishNumbers(),)));
                                             }
                                           }
                                         },

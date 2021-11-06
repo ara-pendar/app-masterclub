@@ -33,3 +33,4 @@ const GetConfirmChargeCardUrl="Lottery/GetConfirmChargeCard";
 const FinalizedChargeCardUrl="Lottery/FinalizedChargeCard";
 const ForgetPasswordUrl="user/ForgetPassword";
 const ChangePasswordUrl="user/ChangePassword";
+const getNewsUrl="BornaClub/News";

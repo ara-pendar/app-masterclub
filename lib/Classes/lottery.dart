@@ -5,7 +5,7 @@ class Lottery{
   late double credit;
   late String description;
   late String appDescription;
-  late double maxWinner;
+  late int maxWinner;
   late String fromDateShamsi;
   late String toDateShamsi;
 
@@ -15,8 +15,8 @@ class Lottery{
   Lottery.fromMap(Map data){
     this.id=data["Id"];
     this.title=data["Title"];
-    this.score=data["Score"];
-    this.credit=data["Credit"];
+    this.score= double.parse(data["Score"].toString());
+    this.credit=double.parse(data["Credit"].toString());
     this.description=data["Description"];
     this.appDescription=data["AppDescription"];
     this.maxWinner=data["MaxWinner"];

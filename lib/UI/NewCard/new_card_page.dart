@@ -3,6 +3,7 @@ import 'package:club_customer/Component/progressbar.dart';
 import 'package:club_customer/Model/user_model.dart';
 import 'package:club_customer/UI/NewCard/qr_code_page.dart';
 import 'package:flutter/material.dart';
+import 'package:persian/persian.dart';
 
 class NewCardPage extends StatefulWidget {
   @override
@@ -171,7 +172,8 @@ class _NewCardPageState extends State<NewCardPage> {
                             if(_keyForm.currentState!.validate()){
                                Progressbar progressbar=new Progressbar(context:context );
                               progressbar.onLoading();
-                              var result=await UserModel().addNewCard(context: context,sellerName: nameSeller, code: code,
+                              var result=await UserModel().addNewCard(context: context,sellerName: nameSeller,
+                                  code: code.withEnglishNumbers(),
                                   hasBuyDirectly: shopStatus==ShopStatus.FromAgent ? true : false);
                               progressbar.dismiss();
                               if(result!=null){

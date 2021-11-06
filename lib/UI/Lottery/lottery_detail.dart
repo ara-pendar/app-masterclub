@@ -3,7 +3,9 @@ import 'package:club_customer/Classes/result_status.dart';
 import 'package:club_customer/Classes/winner.dart';
 import 'package:club_customer/Component/progressbar.dart';
 import 'package:club_customer/Model/lottery_model.dart';
+import 'package:club_customer/Model/main_model.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class LotteryDetail extends StatefulWidget {
 
@@ -172,6 +174,12 @@ class _LotteryDetailState extends State<LotteryDetail> {
     progressbar.dismiss();
 
     if(result!=null){
+      if(result.isSucceed!){
+        var userBaseInfo=Provider.of<MainModel>(context,listen: false).userBaseInfo;
+        var score=userBaseInfo!.score!;
+        userBaseInfo.score=score-lottery.score.toInt();
+        Provider.of<MainModel>(context,listen: false).updateUserBaseInfo(userBaseInfo);
+      }
       showDialogForParticipateResult(result);
     }
 
@@ -180,7 +188,7 @@ class _LotteryDetailState extends State<LotteryDetail> {
   showDialogForParticipateResult(ResultStatus resultStatus) {
     showDialog(
       context: context,
-      builder: (BuildContext context) {
+      builder: (BuildContext contextDialog) {
         return AlertDialog(
           content: new Text(resultStatus.message!),
           actions: <Widget>[

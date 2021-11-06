@@ -1,12 +1,9 @@
 import 'package:club_customer/Component/progressbar.dart';
-import 'package:club_customer/Model/main_model.dart';
 import 'package:club_customer/Model/user_model.dart';
-import 'package:club_customer/UI/MainLayout/main_layout.dart';
 import 'package:club_customer/UI/User/LoginAndRegister/register_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
-import 'package:provider/provider.dart';
+import 'package:persian/persian.dart';
 
 import 'register_page.dart';
 
@@ -101,7 +98,8 @@ class _CheckCodePageState extends State<CheckCodePage> {
                                           if (_keyForm.currentState!.validate()) {
                                             Progressbar progressbar = new Progressbar(context: context);
                                             progressbar.onLoading();
-                                            var result = await UserModel().validateCode(mobile: widget.mobile, code: code);
+                                            var result = await UserModel()
+                                                .validateCode(mobile: widget.mobile.withEnglishNumbers(), code: code.withEnglishNumbers());
                                             progressbar.dismiss();
                                             if (result != null) {
                                               Navigator.push(

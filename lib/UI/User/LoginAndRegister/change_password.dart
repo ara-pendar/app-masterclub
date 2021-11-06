@@ -1,13 +1,9 @@
 import 'package:club_customer/Component/progressbar.dart';
-import 'package:club_customer/Model/main_model.dart';
 import 'package:club_customer/Model/user_model.dart';
-import 'package:club_customer/UI/MainLayout/main_layout.dart';
-import 'package:club_customer/UI/User/LoginAndRegister/check_code.dart';
-import 'package:club_customer/UI/User/LoginAndRegister/register_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
-import 'package:provider/provider.dart';
+import 'package:persian/persian.dart';
+
 
 
 class ChangePasswordPage extends StatefulWidget {
@@ -133,12 +129,14 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                                           borderRadius: BorderRadius.circular(10),
                                         ),
                                         color: Color(0xFFe8ec7b),
-                                        child: Text("بازیابی رمز عبور",style: TextStyle(fontSize: 18)),
+                                        child: Text("تغییر رمز عبور",style: TextStyle(fontSize: 18)),
                                         onPressed: () async {
                                           if(_keyForm.currentState!.validate()){
                                             Progressbar progressbar=new Progressbar(context:context );
                                             progressbar.onLoading();
-                                            var result=await UserModel().changePassword(oldPassword:oldPassword,newPassword: newPassword);
+                                            var result=await UserModel()
+                                                .changePassword(oldPassword:oldPassword.withEnglishNumbers(),
+                                                newPassword: newPassword.withEnglishNumbers());
                                             progressbar.dismiss();
 
                                             if(result){

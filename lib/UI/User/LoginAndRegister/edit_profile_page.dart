@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
-
+import 'package:persian/persian.dart';
 
 class EditProfilePage extends StatefulWidget {
   final StateShopBankType stateShopType;
@@ -401,9 +401,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                             var user=UserDb.signUp(
                                               userFirstName:firstName,
                                               userFamily: lastName,
-                                              userNationalCode: nationalCode,
+                                              userNationalCode: nationalCode.withEnglishNumbers(),
                                               userBranchName: branchName,
-                                              userMobile: mobile,
+                                              userMobile: mobile.withEnglishNumbers(),
                                               userCityId: _currentCity,
                                               storeTypeId: _currentShopType,
                                               token: userDb.token

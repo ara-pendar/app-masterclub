@@ -6,6 +6,7 @@ import 'package:club_customer/UI/Gift/gift_landing_page.dart';
 import 'package:club_customer/UI/Lottery/lottery_page.dart';
 import 'package:club_customer/UI/Message/message_list.dart';
 import 'package:club_customer/UI/NewCard/new_card_page.dart';
+import 'package:club_customer/UI/News/news_page.dart';
 import 'package:club_customer/UI/User/LoginAndRegister/change_password.dart';
 import 'package:club_customer/UI/User/LoginAndRegister/edit_profile_page.dart';
 import 'package:club_customer/UI/User/LoginAndRegister/login_page.dart';
@@ -137,6 +138,24 @@ class DrawerWidget extends StatelessWidget {
                 child: ListTile(
                   leading: Icon(Icons.online_prediction,color: Color(0xff5F5E5E),),
                   title: Text("دانش نامه",style: TextStyle(fontSize: 18),),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: GestureDetector(
+                onTap: () async {
+                  Progressbar progressbar=new Progressbar(context: context);
+                  progressbar.onLoading();
+                  var result=await UserModel().getNews();
+                  progressbar.dismiss();
+                  if(result!=null){
+                    Navigator.push(context, MaterialPageRoute(builder: (context)=>NewsPage(result)));
+                  }
+                },
+                child: ListTile(
+                  leading: Icon(Icons.info,color: Color(0xff5F5E5E),),
+                  title: Text("اخبار و اطلاعیه",style: TextStyle(fontSize: 18),),
                 ),
               ),
             ),
