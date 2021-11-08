@@ -10,9 +10,9 @@ class AllRate{
   AllRate.fromMap(Map data){
     this.id=data["Id"];
     this.title=data["Title"];
-    this.fromScore=data["FromScore"];
-    this.toScore=data["ToScore"];
-    this.factor=data["Factor"];
+    this.fromScore=double.parse(data["FromScore"].toString());
+    this.toScore=double.parse(data["ToScore"].toString());
+    this.factor=double.parse(data["Factor"].toString());
   }
 
   List<AllRate> getAllRate(List list)=>list.map((e) => AllRate.fromMap(e)).toList();
