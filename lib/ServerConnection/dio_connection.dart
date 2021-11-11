@@ -1,6 +1,6 @@
-import 'package:club_customer/Database/Classes/user_db.dart';
-import 'package:club_customer/Database/LocalDatabase.dart';
-import 'package:club_customer/Model/main_model.dart';
+import 'package:bornaclub/Database/Classes/user_db.dart';
+import 'package:bornaclub/Database/LocalDatabase.dart';
+import 'package:bornaclub/Model/main_model.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'api_address.dart';

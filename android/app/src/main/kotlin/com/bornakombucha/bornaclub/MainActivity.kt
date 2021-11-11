@@ -1,4 +1,4 @@
-package ir.club_customer
+package com.bornakombucha.bornaclub
 
 import io.flutter.embedding.android.FlutterActivity
 

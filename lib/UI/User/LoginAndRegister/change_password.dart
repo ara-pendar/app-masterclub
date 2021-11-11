@@ -1,5 +1,5 @@
-import 'package:club_customer/Component/progressbar.dart';
-import 'package:club_customer/Model/user_model.dart';
+import 'package:bornaclub/Component/progressbar.dart';
+import 'package:bornaclub/Model/user_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:persian/persian.dart';

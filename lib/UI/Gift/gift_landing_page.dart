@@ -1,7 +1,7 @@
-import 'package:club_customer/Component/progressbar.dart';
-import 'package:club_customer/Model/lottery_model.dart';
-import 'package:club_customer/UI/Gift/requested_user_gift_page.dart';
-import 'package:club_customer/UI/Gift/select_gift.dart';
+import 'package:bornaclub/Component/progressbar.dart';
+import 'package:bornaclub/Model/lottery_model.dart';
+import 'package:bornaclub/UI/Gift/requested_user_gift_page.dart';
+import 'package:bornaclub/UI/Gift/select_gift.dart';
 import 'package:flutter/material.dart';
 
 import 'all_gift_page.dart';

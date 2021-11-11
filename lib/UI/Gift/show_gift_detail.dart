@@ -1,8 +1,8 @@
-import 'package:club_customer/Classes/gift.dart';
-import 'package:club_customer/Component/progressbar.dart';
-import 'package:club_customer/Database/Classes/user_db.dart';
-import 'package:club_customer/Database/LocalDatabase.dart';
-import 'package:club_customer/Model/gift_model.dart';
+import 'package:bornaclub/Classes/gift.dart';
+import 'package:bornaclub/Component/progressbar.dart';
+import 'package:bornaclub/Database/Classes/user_db.dart';
+import 'package:bornaclub/Database/LocalDatabase.dart';
+import 'package:bornaclub/Model/gift_model.dart';
 import 'package:flutter/material.dart';
 
 class ShowGiftDetail extends StatefulWidget {

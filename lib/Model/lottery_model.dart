@@ -1,13 +1,13 @@
-import 'package:club_customer/Classes/charge_operator.dart';
-import 'package:club_customer/Classes/charge_price.dart';
-import 'package:club_customer/Classes/lottery.dart';
-import 'package:club_customer/Classes/result_status.dart';
-import 'package:club_customer/Classes/winner.dart';
-import 'package:club_customer/Database/Classes/user_db.dart';
-import 'package:club_customer/Database/LocalDatabase.dart';
-import 'package:club_customer/Model/user_model.dart';
-import 'package:club_customer/ServerConnection/api_address.dart';
-import 'package:club_customer/ServerConnection/dio_connection.dart';
+import 'package:bornaclub/Classes/charge_operator.dart';
+import 'package:bornaclub/Classes/charge_price.dart';
+import 'package:bornaclub/Classes/lottery.dart';
+import 'package:bornaclub/Classes/result_status.dart';
+import 'package:bornaclub/Classes/winner.dart';
+import 'package:bornaclub/Database/Classes/user_db.dart';
+import 'package:bornaclub/Database/LocalDatabase.dart';
+import 'package:bornaclub/Model/user_model.dart';
+import 'package:bornaclub/ServerConnection/api_address.dart';
+import 'package:bornaclub/ServerConnection/dio_connection.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 

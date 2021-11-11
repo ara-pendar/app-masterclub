@@ -1,4 +1,4 @@
-import 'package:club_customer/StaticValue/base_data_for_app.dart';
+import 'package:bornaclub/StaticValue/base_data_for_app.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:flutter/material.dart';

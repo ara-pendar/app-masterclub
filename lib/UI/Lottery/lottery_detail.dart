@@ -1,9 +1,9 @@
-import 'package:club_customer/Classes/lottery.dart';
-import 'package:club_customer/Classes/result_status.dart';
-import 'package:club_customer/Classes/winner.dart';
-import 'package:club_customer/Component/progressbar.dart';
-import 'package:club_customer/Model/lottery_model.dart';
-import 'package:club_customer/Model/main_model.dart';
+import 'package:bornaclub/Classes/lottery.dart';
+import 'package:bornaclub/Classes/result_status.dart';
+import 'package:bornaclub/Classes/winner.dart';
+import 'package:bornaclub/Component/progressbar.dart';
+import 'package:bornaclub/Model/lottery_model.dart';
+import 'package:bornaclub/Model/main_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

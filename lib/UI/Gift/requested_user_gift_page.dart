@@ -1,5 +1,5 @@
-import 'package:club_customer/Classes/user_requested_gift.dart';
-import 'package:club_customer/Model/gift_model.dart';
+import 'package:bornaclub/Classes/user_requested_gift.dart';
+import 'package:bornaclub/Model/gift_model.dart';
 import 'package:flutter/material.dart';
 
 

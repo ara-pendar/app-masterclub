@@ -1,7 +1,7 @@
-import 'package:club_customer/Classes/result_status.dart';
-import 'package:club_customer/Component/progressbar.dart';
-import 'package:club_customer/Model/user_model.dart';
-import 'package:club_customer/UI/NewCard/qr_code_page.dart';
+import 'package:bornaclub/Classes/result_status.dart';
+import 'package:bornaclub/Component/progressbar.dart';
+import 'package:bornaclub/Model/user_model.dart';
+import 'package:bornaclub/UI/NewCard/qr_code_page.dart';
 import 'package:flutter/material.dart';
 import 'package:persian/persian.dart';
 

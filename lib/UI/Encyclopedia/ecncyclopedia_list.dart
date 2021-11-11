@@ -1,4 +1,4 @@
-import 'package:club_customer/Classes/encyclopedia.dart';
+import 'package:bornaclub/Classes/encyclopedia.dart';
 import 'package:flutter/material.dart';
 
 import 'encyclopedia_page.dart';

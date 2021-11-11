@@ -1,5 +1,5 @@
-import 'package:club_customer/Classes/all_rate.dart';
-import 'package:club_customer/Model/user_model.dart';
+import 'package:bornaclub/Classes/all_rate.dart';
+import 'package:bornaclub/Model/user_model.dart';
 import 'package:flutter/material.dart';
 
 class UserRatingPage extends StatefulWidget {

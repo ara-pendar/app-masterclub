@@ -1,4 +1,4 @@
-import 'package:club_customer/ServerConnection/api_address.dart';
+import 'package:bornaclub/ServerConnection/api_address.dart';
 
 class Encyclopedia{
   late int id;

@@ -1,7 +1,7 @@
-import 'package:club_customer/Classes/charge_operator.dart';
-import 'package:club_customer/Classes/charge_price.dart';
-import 'package:club_customer/Component/progressbar.dart';
-import 'package:club_customer/Model/lottery_model.dart';
+import 'package:bornaclub/Classes/charge_operator.dart';
+import 'package:bornaclub/Classes/charge_price.dart';
+import 'package:bornaclub/Component/progressbar.dart';
+import 'package:bornaclub/Model/lottery_model.dart';
 import 'package:flutter/material.dart';
 
 class ChargeSelectPage extends StatefulWidget {

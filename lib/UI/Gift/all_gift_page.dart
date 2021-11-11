@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:club_customer/Classes/gift.dart';
-import 'package:club_customer/Model/gift_model.dart';
+import 'package:bornaclub/Classes/gift.dart';
+import 'package:bornaclub/Model/gift_model.dart';
 import 'package:flutter/material.dart';
 
 class AllGiftsPage extends StatefulWidget {

@@ -1,4 +1,4 @@
-import 'package:club_customer/Classes/user_base_info.dart';
+import 'package:bornaclub/Classes/user_base_info.dart';
 import 'package:flutter/material.dart';
 
 class MainStateManagement extends ChangeNotifier{

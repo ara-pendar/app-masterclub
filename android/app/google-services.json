@@ -1,33 +1,33 @@
 {
   "project_info": {
-    "project_number": "602165975362",
-    "project_id": "club-7a379",
-    "storage_bucket": "club-7a379.appspot.com"
+    "project_number": "883365932362",
+    "project_id": "bornaclub-5c747",
+    "storage_bucket": "bornaclub-5c747.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:602165975362:android:490f4f904eb6a3b1d690db",
+        "mobilesdk_app_id": "1:883365932362:android:7e69176873e008f84425b3",
         "android_client_info": {
-          "package_name": "ir.club_customer"
+          "package_name": "com.bornakombucha.bornaclub"
         }
       },
       "oauth_client": [
         {
-          "client_id": "602165975362-te59ncqtv91a1gbpbjbpil9dfrv429j6.apps.googleusercontent.com",
+          "client_id": "883365932362-vug9gre10qjb6u3lkpdgra581989b5jd.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDBHzb5OdXyNj5NvXLVhAOvKtrqW0mLT2o"
+          "current_key": "AIzaSyDHFX3LtpMCXs6P2yLerCapg0KUNSt8Y1A"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "602165975362-te59ncqtv91a1gbpbjbpil9dfrv429j6.apps.googleusercontent.com",
+              "client_id": "883365932362-vug9gre10qjb6u3lkpdgra581989b5jd.apps.googleusercontent.com",
               "client_type": 3
             }
           ]

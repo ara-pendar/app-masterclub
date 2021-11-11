@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
-import 'package:club_customer/Classes/encyclopedia.dart';
+import 'package:bornaclub/Classes/encyclopedia.dart';
 
 
 class EncyclopediaPage extends StatelessWidget {

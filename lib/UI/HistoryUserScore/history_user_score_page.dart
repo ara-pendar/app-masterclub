@@ -1,5 +1,5 @@
-import 'package:club_customer/Classes/history_user_score.dart';
-import 'package:club_customer/Model/user_model.dart';
+import 'package:bornaclub/Classes/history_user_score.dart';
+import 'package:bornaclub/Model/user_model.dart';
 import 'package:flutter/material.dart';
 
 class HistoryUserScorePage extends StatefulWidget {

@@ -37,7 +37,7 @@ class MyApp extends StatelessWidget {
         title: 'Club',
         theme: ThemeData(
             primarySwatch: Colors.blue,
-            primaryColor: Color(0xFFe8ec7b),
+            primaryColor: Color(0xFFF9A23F),
             textTheme: Theme.of(context).textTheme.apply(
                 fontFamily: 'Yekan'
             )

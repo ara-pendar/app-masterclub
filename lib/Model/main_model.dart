@@ -1,12 +1,12 @@
 import 'dart:io' show Platform;
 
-import 'package:club_customer/Classes/user_base_info.dart';
-import 'package:club_customer/Database/Classes/user_db.dart';
-import 'package:club_customer/Database/LocalDatabase.dart';
-import 'package:club_customer/ServerConnection/api_address.dart';
-import 'package:club_customer/ServerConnection/dio_connection.dart';
-import 'package:club_customer/UI/MainPage/main_page.dart';
-import 'package:club_customer/UI/User/LoginAndRegister/login_page.dart';
+import 'package:bornaclub/Classes/user_base_info.dart';
+import 'package:bornaclub/Database/Classes/user_db.dart';
+import 'package:bornaclub/Database/LocalDatabase.dart';
+import 'package:bornaclub/ServerConnection/api_address.dart';
+import 'package:bornaclub/ServerConnection/dio_connection.dart';
+import 'package:bornaclub/UI/MainPage/main_page.dart';
+import 'package:bornaclub/UI/User/LoginAndRegister/login_page.dart';
 import 'package:connectivity/connectivity.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';

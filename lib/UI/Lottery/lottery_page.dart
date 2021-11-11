@@ -1,6 +1,6 @@
-import 'package:club_customer/Classes/lottery.dart';
-import 'package:club_customer/Model/lottery_model.dart';
-import 'package:club_customer/UI/Lottery/lottery_detail.dart';
+import 'package:bornaclub/Classes/lottery.dart';
+import 'package:bornaclub/Model/lottery_model.dart';
+import 'package:bornaclub/UI/Lottery/lottery_detail.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sticky_header/flutter_sticky_header.dart';
 

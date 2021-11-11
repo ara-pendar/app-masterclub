@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:club_customer/Classes/encyclopedia.dart';
-import 'package:club_customer/UI/Encyclopedia/encyclopedia_page.dart';
+import 'package:bornaclub/Classes/encyclopedia.dart';
+import 'package:bornaclub/UI/Encyclopedia/encyclopedia_page.dart';
 import 'package:flutter/material.dart';
 
 class ImageSlider extends StatefulWidget {

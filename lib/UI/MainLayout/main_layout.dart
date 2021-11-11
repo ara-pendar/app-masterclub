@@ -1,4 +1,4 @@
-import 'package:club_customer/UI/MainPage/main_page.dart';
+import 'package:bornaclub/UI/MainPage/main_page.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';

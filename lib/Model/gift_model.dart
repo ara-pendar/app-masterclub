@@ -1,9 +1,9 @@
-import 'package:club_customer/Classes/gift.dart';
-import 'package:club_customer/Classes/user_requested_gift.dart';
-import 'package:club_customer/Database/Classes/user_db.dart';
-import 'package:club_customer/Database/LocalDatabase.dart';
-import 'package:club_customer/ServerConnection/api_address.dart';
-import 'package:club_customer/ServerConnection/dio_connection.dart';
+import 'package:bornaclub/Classes/gift.dart';
+import 'package:bornaclub/Classes/user_requested_gift.dart';
+import 'package:bornaclub/Database/Classes/user_db.dart';
+import 'package:bornaclub/Database/LocalDatabase.dart';
+import 'package:bornaclub/ServerConnection/api_address.dart';
+import 'package:bornaclub/ServerConnection/dio_connection.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 

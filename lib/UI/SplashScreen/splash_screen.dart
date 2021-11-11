@@ -1,5 +1,5 @@
-import 'package:club_customer/Model/main_model.dart';
-import 'package:club_customer/StaticValue/base_data_for_app.dart';
+import 'package:bornaclub/Model/main_model.dart';
+import 'package:bornaclub/StaticValue/base_data_for_app.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

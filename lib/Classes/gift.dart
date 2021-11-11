@@ -1,4 +1,4 @@
-import 'package:club_customer/Classes/rate.dart';
+import 'package:bornaclub/Classes/rate.dart';
 
 class Gift{
   late int id;
