@@ -45,7 +45,6 @@ class _QrCodePageState extends State<QrCodePage> {
       key: qrKey,
       cameraFacing: CameraFacing.back,
       onQRViewCreated: _onQRViewCreated,
-      formatsAllowed: [BarcodeFormat.qrcode],
       overlay: QrScannerOverlayShape(
         borderColor: Colors.red,
         borderRadius: 10,
@@ -56,11 +55,16 @@ class _QrCodePageState extends State<QrCodePage> {
     );
   }
 
-
+  bool checkedBefore=false;
   void _onQRViewCreated(QRViewController controller) {
     this.controller = controller;
-    controller.scannedDataStream.listen((scanData) {
-      Navigator.pop(context,scanData.code);
+    controller.scannedDataStream.listen((scanData) async {
+      if(!checkedBefore){
+        checkedBefore=true;
+        await controller.pauseCamera();
+        Navigator.pop(context,scanData.code);
+      }
+
     });
   }
 

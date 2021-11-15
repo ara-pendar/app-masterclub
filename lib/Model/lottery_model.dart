@@ -10,6 +10,9 @@ import 'package:club_customer/ServerConnection/api_address.dart';
 import 'package:club_customer/ServerConnection/dio_connection.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:provider/provider.dart';
+
+import 'main_model.dart';
 
 class LotteryModel extends ChangeNotifier {
   var db=LocalDatabase.db;
@@ -145,7 +148,7 @@ class LotteryModel extends ChangeNotifier {
     return null;
   }
 
-  Future<bool> finalizedChargeCard(int currentOperator, int currentChargeAmount) async {
+  Future<String?> finalizedChargeCard(BuildContext context,int currentOperator, int currentChargeAmount) async {
 
     var userDatabase=await db.getData(tableName: UserDb.dbTableName);
 
@@ -158,11 +161,24 @@ class LotteryModel extends ChangeNotifier {
           mapData: {"ChargeCardPrice":currentChargeAmount,"ChargeCardOperator":currentOperator}
           ,bearTokenActive: true,token: user.token
       );
-      if(response.statusCode==200)
-        return true;
+      if(response.statusCode==200){
+
+        var userBaseInfo=Provider.of<MainModel>(context,listen: false).userBaseInfo;
+
+        userBaseInfo!.rate=response.jsonData["Rate"];
+        userBaseInfo.totalRegisteredCard=response.jsonData["Total"];
+        userBaseInfo.scoreTotal=response.jsonData["ScoreAll"];
+        userBaseInfo.score=response.jsonData["Score"];
+
+        Provider.of<MainModel>(context,listen: false).updateUserBaseInfo(userBaseInfo);
+
+        return response.jsonData["Result"]["Message"];
+
+      }
+
       if(response.statusCode==400){
         Fluttertoast.showToast(msg: response.jsonData["Message"],toastLength:Toast.LENGTH_LONG);
-        return false;
+        return null;
       }
 
     }catch(e){
@@ -170,7 +186,7 @@ class LotteryModel extends ChangeNotifier {
     }
 
     Fluttertoast.showToast(msg: "خطا در دریافت اطلاعات",gravity: ToastGravity.CENTER);
-    return false;
+    return null;
   }
 
 

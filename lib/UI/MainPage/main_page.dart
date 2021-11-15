@@ -167,7 +167,7 @@ class _MainPageState extends State<MainPage>{
                                                       child: Row(
                                                         mainAxisAlignment: MainAxisAlignment.center,
                                                         children: [
-                                                          Expanded(child: Text(userBaseInfo!.score.toString(),
+                                                          Expanded(child: Text(userBaseInfo?.score.toString()??"",
                                                             style: TextStyle(fontSize: 14,),textAlign: TextAlign.center,)),
                                                         ],
                                                       ),
@@ -239,7 +239,7 @@ class _MainPageState extends State<MainPage>{
                                                       child: Row(
                                                         mainAxisAlignment: MainAxisAlignment.center,
                                                         children: [
-                                                          Expanded(child: Text(userBaseInfo.scoreTotal.toString(),style: TextStyle(fontSize: 14,),textAlign: TextAlign.center,)),
+                                                          Expanded(child: Text(userBaseInfo?.scoreTotal.toString()??"0",style: TextStyle(fontSize: 14,),textAlign: TextAlign.center,)),
                                                         ],
                                                       ),
                                                     ),
@@ -310,7 +310,7 @@ class _MainPageState extends State<MainPage>{
                                                       child: Row(
                                                         mainAxisAlignment: MainAxisAlignment.center,
                                                         children: [
-                                                          Expanded(child: Text(userBaseInfo.totalRegisteredCard.toString(),style: TextStyle(fontSize: 14,),textAlign: TextAlign.center,)),
+                                                          Expanded(child: Text(userBaseInfo?.totalRegisteredCard.toString()??"0",style: TextStyle(fontSize: 14,),textAlign: TextAlign.center,)),
                                                         ],
                                                       ),
                                                     ),

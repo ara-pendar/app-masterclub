@@ -151,7 +151,12 @@ class _NewCardPageState extends State<NewCardPage> {
                   },
                   child:ListTile(
                     leading:Icon(Icons.qr_code),
-                    title:  Text("بارکد خوان",style: TextStyle(fontSize: 18),),
+                    title:  Row(
+                      children: [
+                        Text("اسکن ",style: TextStyle(fontSize: 18),),
+                        Text("QR",style: TextStyle(fontSize: 18),),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -195,6 +200,7 @@ class _NewCardPageState extends State<NewCardPage> {
   }
 
   showAlertForResult(ResultStatus resultStatus) async {
+    textEditController.text="";
     return showDialog(
         context: context,
         builder: (context) {
