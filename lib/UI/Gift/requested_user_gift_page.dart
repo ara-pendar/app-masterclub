@@ -68,14 +68,14 @@ class _RequestedUserGiftPageState extends State<RequestedUserGiftPage> {
                           children: [
                             Icon(Icons.card_giftcard,color: Colors.red,),
                             SizedBox(width: 20,),
-                            Expanded(child: Text(gifts[index].gift.title!,style: TextStyle(fontSize: 18),)),
+                            Expanded(child: Text(gifts[index].gift?.title??"",style: TextStyle(fontSize: 18),)),
                           ],
                         ),
                       ),
                       Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: Visibility(
-                          visible: gifts[index].gift.isCash ,
+                          visible: gifts[index].gift?.isCash??false ,
                           child: Row(
                             children: [
                               Expanded(child: Text("مبلغ")),
@@ -93,7 +93,7 @@ class _RequestedUserGiftPageState extends State<RequestedUserGiftPage> {
                           ],
                         ),
                       ),
-                      if(gifts[index].gift.isCash)...[
+                      if(gifts[index].gift?.isCash??false)...[
                         Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Row(

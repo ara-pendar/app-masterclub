@@ -4,7 +4,7 @@ import 'gift.dart';
 class UserRequestedGift{
   late int id;
   late int userId;
-  late int giftId;
+  int? giftId;
   DateTime? requestDate;
   late String requestDateShamsi;
   late String requestDateShamsiTime;
@@ -22,7 +22,7 @@ class UserRequestedGift{
   late String exportNumber;
   DateTime? exportDate;
   late String exportDateShamsi;
-  late Gift gift;
+  Gift? gift;
 
   UserRequestedGift();
 
@@ -43,12 +43,12 @@ class UserRequestedGift{
     this.transactionNumber=userRequestedGift["TransactionNumber"]!=null?userRequestedGift["TransactionNumber"]:"-";
     this.payOffDate=userRequestedGift["PayOffDate"]!=null ? DateTime.parse(userRequestedGift["PayOffDate"]): null;
     this.payOffDateShamsi=userRequestedGift["PayOffDateShamsi"];
-    this.price=userRequestedGift["Price"]!=null ? userRequestedGift["Price"] :"-" ;
+    this.price=userRequestedGift["Price"]!=null ? userRequestedGift["Price"].toString() :"-" ;
     this.exportNumber=userRequestedGift["ExportNumber"]!=null?userRequestedGift["ExportNumber"]:"-";
     this.exportDate=userRequestedGift["ExportDate"]!=null ? DateTime.parse(userRequestedGift["ExportDate"]): null;
     this.exportDateShamsi=userRequestedGift["ExportDateShamsi"]!=null?userRequestedGift["ExportDateShamsi"] :"-";
-    this.gift=Gift.fromServer(userRequestedGift["Gift"]);
-    this.gift.title??="جایزه خوشامدگویی";
+    this.gift=userRequestedGift["Gift"]!=null ? Gift.fromServer(userRequestedGift["Gift"]) : null;
+    this.gift?.title??="جایزه خوشامدگویی";
 
   }
 

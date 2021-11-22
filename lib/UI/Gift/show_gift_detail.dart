@@ -3,7 +3,9 @@ import 'package:club_customer/Component/progressbar.dart';
 import 'package:club_customer/Database/Classes/user_db.dart';
 import 'package:club_customer/Database/LocalDatabase.dart';
 import 'package:club_customer/Model/gift_model.dart';
+import 'package:club_customer/Model/main_model.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class ShowGiftDetail extends StatefulWidget {
   final Gift gift;
@@ -115,6 +117,11 @@ class _ShowGiftDetailState extends State<ShowGiftDetail> {
                         var result=await GiftModel().checkGift(widget.gift.id);
                         progressbar.dismiss();
                         if(result!=null){
+
+                          var userBaseInfo =Provider.of<MainModel>(context,listen: false).userBaseInfo!;
+                          userBaseInfo.score=userBaseInfo.score! - widget.gift.score.toInt();
+                          Provider.of<MainModel>(context,listen: false).updateUserBaseInfo(userBaseInfo);
+
                           showDialogForResult(result);
                         }
                       },child: Text("انتخاب جایزه",style: TextStyle(color: Colors.white),),

@@ -24,7 +24,8 @@ class GiftModel{
       if(response.statusCode==200){
         return Gift().getAllGifts(response.jsonData["Gifts"]);
       }
-    }catch(e){
+    }catch(e,stackTrace){
+      print(stackTrace);
       debugPrint("error to login "+e.toString());
     }
 
@@ -66,7 +67,8 @@ class GiftModel{
       if(response.statusCode==200){
         return UserRequestedGift().getListFromMap(response.jsonData["Gifts"]);
       }
-    }catch(e){
+    }catch(e,stackTrace){
+      print(stackTrace);
       debugPrint("error to login "+e.toString());
     }
 

@@ -124,6 +124,7 @@ class _LotteryDetailState extends State<LotteryDetail> {
                     Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: ListView.builder(
+                          shrinkWrap: true,
                           itemCount: winners.length,
                           itemBuilder: (context,index){
                             return Text(winners[index].name! + " " + winners[index].family!);

@@ -90,7 +90,7 @@ class _RegisterPageState extends State<RegisterPage> {
           key:_keyForm ,
           child: Stack(
             children: [
-              Container(height: !doesValidationError ? 1400 :1650,),
+              Container(height: !doesValidationError ? 1420 :1650,),
               Container(
                 height: 330,
                 decoration: BoxDecoration(
