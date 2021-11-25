@@ -63,10 +63,10 @@ class _AllGiftsPageState extends State<AllGiftsPage> {
                     ListTile(
                       leading: Image.asset("assets/images/gift_icon.png",width: 30,height: 30,),
                       title: Text(gifts[index].title!),
-                      subtitle:Padding(
+                      /*subtitle:Padding(
                         padding: const EdgeInsets.only(top:16.0),
                         child: Text(" رده کاربری "+gifts[index].rate.title!),
-                      ),
+                      ),*/
                     ),
                     Divider(),
                     Padding(

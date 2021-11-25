@@ -218,7 +218,7 @@ class UserModel{
   }
 
   Future<ResultStatus?> addNewCard({required BuildContext context,
-    required String sellerName,required String code,required bool hasBuyDirectly}) async {
+    String? sellerName,required String code,required bool hasBuyDirectly}) async {
     var userDatabase=await db.getData(tableName: UserDb.dbTableName);
 
     var user=UserDb.mapFromDb(Map<String,dynamic>.from(userDatabase[0]));

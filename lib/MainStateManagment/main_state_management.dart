@@ -12,7 +12,4 @@ class MainStateManagement extends ChangeNotifier{
     bottomNavigateKey=_bottomNavigate;
     this.context=context;
   }
-
-
-
 }

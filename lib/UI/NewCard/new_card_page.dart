@@ -14,7 +14,7 @@ class _NewCardPageState extends State<NewCardPage> {
 
   ShopStatus shopStatus=ShopStatus.FromAgent;
   GlobalKey<FormState> _keyForm=new GlobalKey<FormState>();
-  late String nameSeller;
+  String? nameSeller;
   late String code;
 
   var textEditController = TextEditingController();
@@ -84,7 +84,7 @@ class _NewCardPageState extends State<NewCardPage> {
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: TextFormField(
-                  validator: (value){
+                 /* validator: (value){
                     if( value==null || value.isEmpty){
                       if(shopStatus==ShopStatus.FromAgent){
                         return "نام نماینده را وارد نمایید";
@@ -94,7 +94,7 @@ class _NewCardPageState extends State<NewCardPage> {
                     }
 
                     return null;
-                  },
+                  },*/
                   onChanged: (value){
                     nameSeller=value;
                   },

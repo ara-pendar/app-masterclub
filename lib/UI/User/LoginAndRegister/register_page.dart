@@ -304,12 +304,12 @@ class _RegisterPageState extends State<RegisterPage> {
                                 data:Theme.of(context).copyWith(accentColor: Colors.white),
                                 child: TextFormField(
                                   keyboardType: TextInputType.number,
-                                  validator: (value){
+                                  /*validator: (value){
                                     if(value==null || value.isEmpty)
                                       return "لطفا تلفن خود را وارد نمایید";
 
                                     return null;
-                                  },
+                                  },*/
                                   onChanged: (value){
                                     phone=value;
                                   },
