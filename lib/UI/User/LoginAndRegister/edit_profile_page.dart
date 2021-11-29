@@ -215,7 +215,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                         borderSide:  BorderSide(color: Colors.white),
                                       ),
                                       filled: true,
-                                      labelText: "کدملی(نام کاربری)" ,
+                                      labelText: "کدملی" ,
                                       labelStyle: new TextStyle(color: Colors.grey),
                                       fillColor: Colors.transparent),
                                 ),
@@ -226,6 +226,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                               child: Theme(
                                 data:Theme.of(context).copyWith(accentColor: Colors.white),
                                 child: TextFormField(
+                                  enabled: false,
                                   initialValue: mobile,
                                   keyboardType: TextInputType.number,
                                   validator: (value){

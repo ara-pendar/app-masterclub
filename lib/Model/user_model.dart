@@ -190,7 +190,7 @@ class UserModel{
       "BranchName":userDb.userBranchName,
       "Mobile":userDb.userMobile,
       "CityId":userDb.userCityId,
-      "ShopType":userDb.storeTypeId,
+      "StoreTypeId":userDb.storeTypeId,
     };
 
     try{
