@@ -9,12 +9,11 @@ class AllGiftsPage extends StatefulWidget {
 }
 
 class _AllGiftsPageState extends State<AllGiftsPage> {
+  bool onLoading = true;
+  bool errorFromServer = false;
+  List<Gift> gifts = [];
 
-  bool onLoading=true;
-  bool errorFromServer=false;
-  List<Gift> gifts=[];
-
-  int count=0;
+  int count = 0;
 
   @override
   void initState() {
@@ -22,19 +21,18 @@ class _AllGiftsPageState extends State<AllGiftsPage> {
     getBaseDataFromSever();
   }
 
-
   getBaseDataFromSever() async {
-    try{
-      var response=await GiftModel().getAllGift(count: count);
+    try {
+      var response = await GiftModel().getAllGift(count: count);
       setState(() {
-        gifts=response;
-        onLoading=false;
-        errorFromServer=false;
+        gifts = response;
+        onLoading = false;
+        errorFromServer = false;
       });
-    }catch(error){
+    } catch (error) {
       setState(() {
-        errorFromServer=true;
-        onLoading=false;
+        errorFromServer = true;
+        onLoading = false;
       });
     }
   }
@@ -42,62 +40,63 @@ class _AllGiftsPageState extends State<AllGiftsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:AppBar(
-        /*iconTheme: IconThemeData(
-          color: Colors.white, //change your color here
-        ),*/
-        title: Text("کل جایزه",style: TextStyle(fontFamily: "Yekan"),),
+      appBar: AppBar(
+        title: Text(
+          "کل جوایز",
+          style: TextStyle(fontFamily: "Yekan"),
+        ),
         centerTitle: true,
       ),
-      body:
-      onLoading ? Center(child: CircularProgressIndicator()) : errorFromServer ? Center(child: Text("خطا در دریافت اطلاعات"),)
-          : gifts.length==0 ?  Center(child: Text("جایزه ای تعریف نشده"),):
-      ListView.builder(
-          itemCount: gifts.length,
-          itemBuilder:(context,index){
-            return Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Card(
-                child: Column(
-                  children: [
-                    ListTile(
-                      leading: Image.asset("assets/images/gift_icon.png",width: 30,height: 30,),
-                      title: Text(gifts[index].title!),
-                      /*subtitle:Padding(
-                        padding: const EdgeInsets.only(top:16.0),
-                        child: Text(" رده کاربری "+gifts[index].rate.title!),
-                      ),*/
-                    ),
-                    Divider(),
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child:
-                      Row(
-                        children: [
-                          Expanded(child: Row(
-                            children: [
-                              Text(" امتیاز مورد نیاز " +gifts[index].score.toString())
-                            ],
-                          )),
-                          Expanded(child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              if(gifts[index].isCash)...[
-                                Text("نوع نقدی")
-                              ]else...[
-                                Text("نوع غیرنقدی")
-                              ],
-
-                            ],
-                          ))
-                        ],
-                      ),
+      body: onLoading
+          ? Center(child: CircularProgressIndicator())
+          : errorFromServer
+              ? Center(
+                  child: Text("خطا در دریافت اطلاعات"),
+                )
+              : gifts.length == 0
+                  ? Center(
+                      child: Text("جایزه ای تعریف نشده"),
                     )
-                  ],
-                ),
-              ),
-            );
-          }),
+                  : ListView.builder(
+                      itemCount: gifts.length,
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Card(
+                            child: Column(
+                              children: [
+                                ListTile(
+                                  leading: Image.asset(
+                                    "assets/images/gift_icon.png",
+                                    width: 30,
+                                    height: 30,
+                                  ),
+                                  title: Text(gifts[index].title!),
+                                ),
+                                Divider(),
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                          child: Row(
+                                        children: [Text(" امتیاز مورد نیاز " + gifts[index].score.toStringAsFixed(0))],
+                                      )),
+                                      Expanded(
+                                          child: Row(
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        children: [
+                                          if (gifts[index].isCash) ...[Text("نوع نقدی")] else ...[Text("نوع غیرنقدی")],
+                                        ],
+                                      ))
+                                    ],
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
+                        );
+                      }),
     );
   }
 }

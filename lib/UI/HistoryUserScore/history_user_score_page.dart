@@ -69,7 +69,7 @@ class _HistoryUserScorePageState extends State<HistoryUserScorePage> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text("تاریخ "+historyUserScores[index].dateShamsi),
-                                if(historyUserScores[index].scoreLogType==0)...[
+                                if(historyUserScores[index].scoreLogType==0 || historyUserScores[index].scoreLogType==4)...[
                                     Row(
                                       children: [
                                         Text("امتیاز"),
