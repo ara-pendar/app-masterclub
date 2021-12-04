@@ -26,7 +26,7 @@ class UserModel{
 
   var db=LocalDatabase.db;
 
-  Future<UserBaseInfo?> login({required String username,required String password}) async {
+  Future<UserBaseInfo?> login({required String username,required String password,String? firebaseToken}) async {
 
     String? token = await FirebaseMessaging.instance.getToken();
 
@@ -103,11 +103,8 @@ class UserModel{
       debugPrint("error to login "+e.toString());
     }
 
-
     return null;
-
   }
-
 
   Future<StateShopBankType?> getAllStatesAndShopType() async {
     DioConnection request=new DioConnection();
@@ -147,6 +144,8 @@ class UserModel{
   Future<bool> singUpUser(UserDb userDb) async {
     DioConnection request=new DioConnection();
 
+    String? token = await FirebaseMessaging.instance.getToken();
+
     Map<String,dynamic> mapData={
       "Name":userDb.userFirstName,
       "Family":userDb.userFamily,
@@ -161,6 +160,7 @@ class UserModel{
       "BranchAddress":userDb.branchAddress,
       "BankTypeId":userDb.bankTypeId,
       "PostalCode":userDb.postalCode,
+      "FirebaseToken": token
     };
 
     try{

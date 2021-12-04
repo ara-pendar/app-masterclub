@@ -3,6 +3,7 @@ import 'package:club_customer/Classes/charge_price.dart';
 import 'package:club_customer/Component/progressbar.dart';
 import 'package:club_customer/Model/lottery_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
 class ChargeSelectPage extends StatefulWidget {
@@ -160,13 +161,23 @@ class _ChargeSelectPageState extends State<ChargeSelectPage> {
                   color: Color(0xffdff0d8),
                   child: Padding(
                     padding: const EdgeInsets.all(8.0),
-                    child: Row(
+                    child: Column(
                       children: [
-                        Expanded(
-                            child: Text(
-                          message,
-                          style: TextStyle(fontSize: 16),
-                        )),
+                        Row(
+                          children: [
+                            Expanded(
+                                child: Text(" پین شارژ " + message,
+                              style: TextStyle(fontSize: 16),
+                            )),
+                          ],
+                        ),
+                        ElevatedButton(
+                            onPressed: () {
+                              Clipboard.setData(new ClipboardData(text: message)).then((_) {
+                                Fluttertoast.showToast(msg: "پین کپی شد");
+                              });
+                            },
+                            child: Text("کپی"))
                       ],
                     ),
                   ),

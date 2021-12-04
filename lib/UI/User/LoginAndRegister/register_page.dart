@@ -221,7 +221,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                 child: TextFormField(
                                   validator: (value){
                                     if(value==null || value.isEmpty)
-                                      return "آدرس فروشگاه را وارد نمایید";
+                                      return "آدرس تعمیرگاه را وارد نمایید";
                                     return null;
                                   },
                                   onChanged: (value){
@@ -235,7 +235,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                         borderSide:  BorderSide(color: Colors.white),
                                       ),
                                       filled: true,
-                                      labelText: "ادرس فروشگاه" ,
+                                      labelText: "ادرس تعمیرگاه" ,
                                       labelStyle: new TextStyle(color: Colors.grey),
                                       fillColor: Colors.transparent),
                                 ),
@@ -248,7 +248,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                 child: TextFormField(
                                   validator: (value){
                                     if(value==null || value.isEmpty)
-                                      return "نام فروشگاه را وارد نمایید";
+                                      return "نام تعمیرگاه را وارد نمایید";
                                     return null;
                                   },
                                   onChanged: (value){
@@ -262,7 +262,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                         borderSide:  BorderSide(color: Colors.white),
                                       ),
                                       filled: true,
-                                      labelText: "نام فروشگاه" ,
+                                      labelText: "نام تعمیرگاه" ,
                                       labelStyle: new TextStyle(color: Colors.grey),
                                       fillColor: Colors.transparent),
                                 ),
@@ -278,7 +278,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                         return "این فیلد الزامی می باشد";
                                       return null;
                                     },
-                                    hint: Text("نوع فروشگاه"),
+                                    hint: Text("نوع تعمیرگاه"),
                                     decoration: InputDecoration(
                                       border: new OutlineInputBorder(
                                         borderRadius: const BorderRadius.all(

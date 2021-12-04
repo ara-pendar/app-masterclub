@@ -330,7 +330,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                   initialValue: branchName,
                                   validator: (value){
                                     if(value==null || value.isEmpty)
-                                      return "نام فروشگاه را وارد نمایید";
+                                      return "نام تعمیرگاه را وارد نمایید";
                                     return null;
                                   },
                                   onChanged: (value){
@@ -344,7 +344,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                         borderSide:  BorderSide(color: Colors.white),
                                       ),
                                       filled: true,
-                                      labelText: "نام فروشگاه" ,
+                                      labelText: "نام تعمیرگاه" ,
                                       labelStyle: new TextStyle(color: Colors.grey),
                                       fillColor: Colors.transparent),
                                 ),
@@ -360,7 +360,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                         return "این فیلد الزامی می باشد";
                                       return null;
                                     },
-                                    hint: Text("دسته بندی فروشگاه"),
+                                    hint: Text("دسته بندی تعمیرگاه"),
                                     decoration: InputDecoration(
                                       border: new OutlineInputBorder(
                                         borderRadius: const BorderRadius.all(

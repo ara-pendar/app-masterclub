@@ -5,8 +5,6 @@ const String baseImageAddress="http://adminclub.master-autopart.ir:83/images/";
 //const String baseApiServerAddress="http://10.0.2.2:1899/api/";
 //const String baseImageAddress="http://10.0.2.2:1900/images/";
 
-
-
 const loginAddress="user/Authenticate";
 const GetStateAndShopType="user/GetStateAndShopType";
 const GetCity="user/GetCitiesList";
