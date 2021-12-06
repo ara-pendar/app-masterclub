@@ -58,7 +58,6 @@ class _InstagramGiftState extends State<InstagramGift> {
                   if(value==null || value.isEmpty){
                     return "ایدی را وارد نمایید";
                   }
-
                   return null;
                 },
                 onChanged: (value){
