@@ -12,6 +12,7 @@ const SingUp="user/Signup";
 const EditUser="user/EditProfile";
 const getPossibleGiftUrl="Gift/GetPossibleGift";
 const getAllGiftUrl="Gift/GetAllGift";
+const RegisterInstagramUrl="Gift/RegisterNewInstagramId";
 const getUserGiftUrl="Gift/GetUserRequestedGifts";
 const checkGiftUrl="Gift/SelectGift";
 const addNewUrl="BornaClub/Register";

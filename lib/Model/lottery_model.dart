@@ -189,6 +189,32 @@ class LotteryModel extends ChangeNotifier {
     return null;
   }
 
+  Future<bool> registerInstagram(String instaCode) async {
+
+    DioConnection request=new DioConnection();
+
+    var userDatabase=await db.getData(tableName: UserDb.dbTableName);
+
+    var user=UserDb.mapFromDb(Map<String,dynamic>.from(userDatabase[0]));
+
+    Map<String,dynamic> mapData={
+      "InstagramId":instaCode,
+    };
+
+    try{
+      ResponseRequest response=await request.makePostRequest(RegisterInstagramUrl,mapData:mapData,bearTokenActive: true,token: user.token );
+      if(response.statusCode==200 && response.jsonData["ResultStatus"]["IsSuccessed"]==true ){
+        return true;
+      }
+    }catch(e){
+      debugPrint("error to login "+e.toString());
+    }
+
+    Fluttertoast.showToast(msg: "خطا در ثبت اطلاعات",gravity: ToastGravity.CENTER);
+    return false;
+
+  }
+
 
 }
 

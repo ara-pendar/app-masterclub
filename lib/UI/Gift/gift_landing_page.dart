@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import 'all_gift_page.dart';
 import 'charge_select.dart';
+import 'instagram_gift.dart';
 
 class GiftLandingPage extends StatelessWidget {
   @override
@@ -42,6 +43,26 @@ class GiftLandingPage extends StatelessWidget {
                      child: ListTile(
                        leading: Icon(Icons.email),
                        title: Text("دریافت شارژ موبایل"),
+                       trailing: Icon(Icons.arrow_forward_ios),
+                     ),
+                   ),
+                 ),
+               ),
+             ),
+           ),
+           Padding(
+             padding: const EdgeInsets.symmetric(horizontal: 8,vertical: 2),
+             child: GestureDetector(
+               onTap: (){
+                 Navigator.push(context, MaterialPageRoute(builder: (context)=>InstagramGift()));
+               },
+               child: Container(
+                 height: 100,
+                 child: Card(
+                   child: Center(
+                     child: ListTile(
+                       leading: Icon(Icons.check_circle),
+                       title: Text("امتیاز اینستاگرام"),
                        trailing: Icon(Icons.arrow_forward_ios),
                      ),
                    ),
