@@ -8,7 +8,7 @@ import 'api_address.dart';
 class DioConnection {
   String baseUrl = baseApiServerAddress;
 
-  int countForAuth = 0;
+  int countForAuth = 1;
 
   Future<ResponseRequest> makeGetRequest(String url, {Map<String, dynamic>? mapData, bool bearTokenActive = false, String? token}) async {
     Map<String, String> headers = {
