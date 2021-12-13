@@ -42,8 +42,9 @@ class _InstagramGiftState extends State<InstagramGift> {
             ),
             Padding(padding: const EdgeInsets.all(8.0),
               child: ElevatedButton(onPressed: () async {
-                if (await canLaunch("")) {
-                  await launch("");
+                var url = 'https://www.instagram.com/master__part/';
+                if (await canLaunch(url)) {
+                  await launch(url);
                 } else {
                   Fluttertoast.showToast(msg: "خطا در باز کردن مرورگر");
                 }
